@@ -62,6 +62,10 @@ background-color: #e4000f;
 color:#fff;
 }
 
+main a{
+    font-size: 50px;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
 
