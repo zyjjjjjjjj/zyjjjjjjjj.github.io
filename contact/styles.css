@@ -1,0 +1,169 @@
+/* CSS 样式文件 */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 0;
+  border-bottom: #e4000f 2px solid;
+  background-color:rgb(226, 226, 226);
+}
+
+header h1 {
+  color: #e4000f;
+  font-size:x-large;
+  margin-left:10px;
+}
+
+nav {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center;
+  padding: 0 0px;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav ul li {
+  padding: 22px 10px;
+}
+
+nav ul li a {
+  color: #e4000f;
+  text-shadow: #fff 1px 1px 1px;
+  text-decoration: none;
+}
+
+
+nav ul li:hover a {
+  color: #ffffff;
+  text-shadow: #e4000f 1px 1px 1px;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #e4000f;
+  padding: 10px 15px;
+}
+
+.menu-icon:hover {
+  background-color: #e4000f;
+  color:#fff;
+}
+
+main {
+  width: 80%;
+  max-width: 600px;
+  margin: 10% auto;
+  padding: 20px;
+  box-shadow: 0 4px 10px #e4000f6a;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+/* 表单样式 */
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 15px;
+  color: #000000;
+}
+
+input[type="email"]::placeholder,
+textarea::placeholder {
+  color: #b5b5b5;
+}
+
+input[type="email"],
+textarea {
+  width: 95%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #e4000f;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+button {
+  padding: 10px 15px;
+  border:#e4000f 1px solid;
+  border-radius: 4px;
+  background-color: #e4000f;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #fff;
+  color:#e4000f;
+  border:#e4000f 1px solid;
+}
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+
+  header h1 {
+    font-size:large;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+  
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #cdcdcd;
+    position: absolute;
+    top: 47px;
+    left: 0;
+  }
+  
+  nav ul.show {
+    display: flex;
+  }
+  
+  nav ul li {
+    margin: 0px 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .menu-icon {
+    padding: 5px 10px;
+  }
+
+  header h1 {
+    font-size:small;
+  }
+
+  nav ul {
+    top: 36px;
+  }
+}

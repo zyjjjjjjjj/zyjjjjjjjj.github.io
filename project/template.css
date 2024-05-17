@@ -1,0 +1,217 @@
+/* 全局样式 */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 0;
+    border-bottom: #e4000f 2px solid;
+    background-color:rgb(226, 226, 226);
+  }
+
+.back {
+    padding: 5px 10px;
+    background-color: #ffffff;
+    color:#e4000f;
+    border: 1px solid #e4000f;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    text-decoration: none;
+    margin-left: 20px;;
+}
+
+.back:hover {
+    background-color: #e4000f;
+    color: white;
+    border: 1px solid #e4000f;
+    transform: scale(1.05);
+}
+  
+  header h1 {
+    color: #e4000f;
+    font-size:x-large;
+    margin-left:10px;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    padding: 0 0px;
+  }
+  
+  nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+  }
+  
+  nav ul li {
+    padding: 22px 10px;
+  }
+  
+  nav ul li a {
+    color: #e4000f;
+    text-shadow: #fff 1px 1px 1px;
+    text-decoration: none;
+  }
+  
+  
+  nav ul li:hover a {
+    color: #ffffff;
+    text-shadow: #e4000f 1px 1px 1px;
+  }
+  
+  .menu-icon {
+    display: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #e4000f;
+    padding: 10px 15px;
+  }
+  
+  .menu-icon:hover {
+    background-color: #e4000f;
+    color:#fff;
+  }
+  
+ 
+
+  main {
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  
+  .header-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: 20px;
+  }
+  
+  /* 项目信息样式 */
+  .project-info {
+    margin-bottom: 20px;
+  }
+  
+  .project-info h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  
+  .project-info p {
+    margin: 5px 0;
+  }
+  
+  .project-info a {
+    color: #007bff;
+    text-decoration: none;
+  }
+  
+  .project-info a:hover {
+    text-decoration: underline;
+  }
+  
+  /* 项目视频样式 */
+  .project-video {
+    margin-bottom: 20px;
+  }
+  
+  .project-video h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+  }
+
+  .video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 比例 (9/16 = 0.5625) */
+    height: 0;
+    overflow: hidden;
+  }
+  
+  .video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  
+  /* 项目描述样式 */
+  .project-description {
+    margin-bottom: 20px;
+  }
+  
+  .project-description h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #f1f1f1;
+    margin-top: 20px;
+  }
+  
+  footer p {
+    margin: 0;
+  }
+  
+   /* 响应式设计 */
+   @media (max-width: 768px) {
+  
+    header h1 {
+      font-size:large;
+    }
+  
+    .menu-icon {
+      display: block;
+    }
+    
+    nav ul {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      background-color: #cdcdcd;
+      position: absolute;
+      top: 47px;
+      left: 0;
+    }
+    
+    nav ul.show {
+      display: flex;
+    }
+    
+    nav ul li {
+      margin: 0px 0;
+      text-align: center;
+    }
+  }
+  
+  @media (max-width: 576px) {
+  
+    .menu-icon {
+      padding: 5px 10px;
+    }
+  
+    header h1 {
+      font-size:small;
+    }
+  
+    nav ul {
+      top: 36px;
+    }
+  }

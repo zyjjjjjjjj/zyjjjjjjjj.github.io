@@ -1,0 +1,178 @@
+/* Resume Style */
+
+header {
+display: flex;
+justify-content: space-between;
+padding: 0px 0;
+border-bottom: #e4000f 2px solid;
+background-color:rgb(226, 226, 226);
+}
+
+header h1 {
+color: #e4000f;
+font-size:x-large;
+margin-left:10px;
+}
+
+nav {
+display: flex;
+justify-content: flex-end; 
+align-items: center;
+padding: 0 0px;
+}
+
+nav ul {
+list-style-type: none;
+margin: 0;
+padding: 0;
+display: flex;
+}
+
+nav ul li {
+    padding: 22px 10px;
+    line-height: 1.0;
+}
+
+nav ul li a {
+color: #e4000f;
+text-shadow: #fff 1px 1px 1px;
+text-decoration: none;
+}
+
+
+nav ul li:hover a {
+color: #ffffff;
+text-shadow: #e4000f 1px 1px 1px;
+}
+
+.menu-icon {
+display: none;
+font-size: 20px;
+cursor: pointer;
+color: #e4000f;
+padding: 10px 15px;
+}
+
+.menu-icon:hover {
+background-color: #e4000f;
+color:#fff;
+}
+
+/* General body styling */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* Container for centered alignment */
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Styling the main heading */
+h1, h2 {
+    color: #000;
+}
+
+/* Image styling */
+img {
+    width: 30%;
+    height: auto;
+    display: block;
+    margin: 20px 0;
+}
+
+/* Link styling */
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #0056b3; /* 鼠标悬停时的颜色 */
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f8f8f8;
+}
+
+/* List styling */
+ul, ol {
+    margin-left: 20px;
+}
+
+/* Skill and Interest section */
+p, li {
+    line-height: 1.6;
+}
+
+/* Responsive design */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size:large;
+      }
+    
+      .menu-icon {
+        display: block;
+      }
+      
+      nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #cdcdcd;
+        position: absolute;
+        top: 47px;
+        left: 0;
+      }
+      
+      nav ul.show {
+        display: flex;
+      }
+      
+      nav ul li {
+        margin: 0px 0;
+        text-align: center;
+      }
+}
+
+@media (max-width: 576px) {
+
+    .menu-icon {
+      padding: 5px 10px;
+    }
+  
+    header h1 {
+      font-size:small;
+    }
+  
+    nav ul {
+      top: 36px;
+    }
+  }
