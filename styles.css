@@ -62,6 +62,33 @@ nav ul li:hover a {
   color:#fff;
 }
 
+main {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to top, rgb(96, 48, 0) 50%, rgb(86, 121, 186) 50%);
+  /* background-color: #87CEEB;  Sky blue background */
+}
+
+canvas {
+  width: 100%;
+  border: 0px solid #000;
+}
+
+.swiper-container {
+  width: 90%;
+  height: 100%;
+  padding: 50px 0;
+  display: none;
+}
+
+.swiper-slide img {
+  width: 100%;       /* 使图片宽度与其父元素（即 .swiper-slide）相同 */
+  height: auto;      /* 保持图片原始宽高比 */
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
 

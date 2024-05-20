@@ -1,0 +1,382 @@
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+const debugOutput = document.getElementById("debugOutput");
+
+// Load images
+const marioImg = new Image();
+marioImg.src = 'res/mario.png'; // Replace 'mario.png' with your Mario image file path
+
+const brickImg = new Image();
+brickImg.src = 'res/brick.png'; // Replace 'brick.png' with your brick image file path
+
+const coinImg = new Image();
+coinImg.src = 'res/coin.png';
+const coin2Img = new Image();
+coin2Img.src = 'res/coin2.png';
+
+const wallImg = new Image();
+wallImg.src = 'res/wall.png';
+
+const luckyImg = new Image();
+luckyImg.src = 'res/lucky.png';
+
+const pipeImg = new Image();
+pipeImg.src = 'res/pipe.png';
+
+const yahahaImg = new Image();
+yahahaImg.src = 'res/yahaha.png';
+
+var yahahaAudio = new Audio('res/yahaha.mp3');
+var byeAudio = new Audio('res/bye.mp3');
+var playAudio = false;
+
+// Game variables
+const tileSize = 32; // Size of each tile
+const map = [
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 0, 4, 0, 0, 0, 0, 4, 4, 0, 0, 4, 4, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 4, 0, 4, 0, 0, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 4, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, 0, 4, 0, 4, 4, 0, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, 0, 4, 0, 4, 0, 0, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 4, 4, 4, 0, 4, 4, 4, 0, 0, 4, 4, 0, 0, 4, 4, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [5, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [5, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [5, 7, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,],
+    [5, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,],
+];
+
+let viewport = 320;
+let viewport_speed = 0;
+
+let angle = 0;
+
+let mario = {
+    x: 530,
+    y: canvas.height - tileSize * 5,
+    width: 32,
+    height: 64 ,
+    dx: 0,
+    dy: 0,
+    speed: 2,
+    jumping: false,
+    onPipe: false,
+    underBrick: false,
+    getOut: false
+};
+
+// Event listeners
+window.addEventListener('keydown', handleKeyDown);
+window.addEventListener('keyup', handleKeyUp);
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === ' '||event.key === 'ArrowUp') { // 判断是否按下空格键
+        event.preventDefault(); // 阻止默认行为
+    }
+    else if (event.key === 'ArrowDown') { // 判断是否按下空格键
+        event.preventDefault(); // 阻止默认行为
+    }
+});
+
+let pressDown = false;
+let pressRight = false;
+let pressLeft = false;
+let pressUp = false;
+
+function handleKeyDown(e) {
+    if (e.key === 'ArrowRight') {
+        pressRight = true;
+    } else if (e.key === 'ArrowLeft') {
+        pressLeft = true;
+    } else if (e.key === ' '||e.key === 'ArrowUp') { // Space key for jumping
+        pressUp = true;
+        if (!mario.jumping) {
+            mario.dy = -8   ;
+            mario.jumping = true;
+        }
+    }else if (e.key === 'ArrowDown') {
+        pressDown = true;
+    }
+}
+ 
+function handleKeyUp(e) {
+    if (e.key === 'ArrowLeft') {
+        pressLeft = false;
+    }
+    else if(e.key === 'ArrowRight'){
+        pressRight = false;
+    }
+    else if (e.key === ' '||e.key === 'ArrowUp') { // Space key for jumping
+        pressUp = false;
+    }
+    else if (e.key === 'ArrowDown') {
+        pressDown = false;
+    }
+}
+
+function handleInput() {
+    if(pressDown)
+    {
+        if(mario.height === 64&&!mario.onPipe){
+            mario.height = 32;
+            mario.y += 32;
+            ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
+        }
+        if(mario.onPipe)
+        {
+            window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+        }
+    }
+    else
+    {
+        if(mario.height === 32&&!mario.underBrick){
+            mario.height = 64;
+            mario.y -= 32;
+            ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
+        }
+    }
+
+    if(pressUp)
+    {
+    }
+
+    if(pressRight&&!pressLeft)
+    {
+        marioImg.src = 'res/mario.png'
+        mario.dx = mario.speed;
+    }
+    else if(pressLeft&&!pressRight)
+    {
+        marioImg.src = 'res/marioLeft.png'
+        mario.dx = -mario.speed;
+    }
+    else{
+        mario.dx = 0;
+        viewport_speed = 0;
+    }
+}
+function draw() {
+    // Clear canvas
+    ctx.fillStyle = 'rgb(86, 121, 186)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    angle += Math.PI / 180 * 0.3; // 每帧旋转6度
+
+    // Draw map
+    for (let row = 0; row < map.length; row++) {
+        for (let col = 0; col < map[row].length; col++) {
+
+            if (map[row][col] === 2) {
+                ctx.fillStyle = 'green';
+                 ctx.fillRect(col * tileSize - viewport, row * tileSize, tileSize, 0.5*tileSize);
+            }
+
+            if (map[row][col] === 3) {
+                ctx.fillStyle = "rgb(96, 48, 0)";
+                ctx.fillRect(col * tileSize - viewport, row * tileSize - 0.5*tileSize, tileSize, 1.5*tileSize);
+            }
+
+            if (map[row][col] === 1) {
+                ctx.drawImage(brickImg, col * tileSize - viewport, row * tileSize, tileSize, tileSize);
+            }
+
+            if (map[row][col] === 4) {
+                //ctx.rotate(angle);
+                let cosine = Math.cos(angle);
+                if(cosine>=0) cosine = 0.8*cosine + 0.2;
+                if(cosine<0) cosine = -0.8*cosine + 0.2;
+                let coinWidth = cosine * tileSize;
+                let bias = 0.5*(1 - cosine) * tileSize;
+                if(Math.cos(angle) > 0)
+                    ctx.drawImage(coinImg, col * tileSize - viewport + bias, row * tileSize, coinWidth, tileSize);
+                else
+                    ctx.drawImage(coin2Img, col * tileSize - viewport + bias, row * tileSize, coinWidth, tileSize);
+                //ctx.rotate(-angle);
+            }
+
+            if (map[row][col] === 5) {
+                ctx.drawImage(wallImg, col * tileSize - viewport, row * tileSize, tileSize, tileSize);
+            }
+
+            if (map[row][col] === 6) {
+                ctx.drawImage(luckyImg, col * tileSize - viewport, row * tileSize, tileSize, tileSize);
+            }
+
+            if (map[row][col] === 7) {
+                ctx.drawImage(pipeImg, col * tileSize - viewport, row * tileSize, 2.0*tileSize, 2.0*tileSize);
+            }
+
+            if (map[row][col] === 9) {
+                ctx.drawImage(yahahaImg, col * tileSize - viewport, row * tileSize, 2.0*tileSize, 2.0*tileSize);
+                if(playAudio &&col * tileSize - viewport < 32)
+                {
+                    byeAudio.play();
+                    playAudio = false;
+                }
+            }
+        }
+    }
+
+    handleInput();
+
+
+    // Draw Mario
+    ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
+
+    // Update Mario's position
+    //mario.x += mario.dx;
+    //mario.y += mario.dy;
+    let next_x = mario.x + mario.dx;
+    let next_y = mario.y + mario.dy;
+
+    let on_ground = false;
+    mario.onPipe = false;
+    mario.getOut = mario.underBrick;
+    mario.underBrick = false
+
+    // Gravity
+    if (next_y + mario.height < canvas.height && !on_ground) {
+        mario.dy += 0.3 ; // Gravity
+        mario.jumping = true;
+    } else {
+        mario.dy = 0;
+        mario.jumping = false;
+        next_y = canvas.height - mario.height;
+    }
+
+    // Collision detection with map
+    for (let row = 0; row < map.length; row++) {
+        for (let col = 0; col < map[row].length; col++) {
+            if (map[row][col] != 0) {
+
+                brick = {
+                    x: col * tileSize,
+                    y: row * tileSize,
+                    width: tileSize,
+                    height: tileSize
+                };
+
+                if(map[row][col] === 7)
+                {
+                    brick.width = 2.0 * tileSize;
+                    brick.height = 2.0 * tileSize;
+                }
+
+                if(map[row][col] === 4)
+                {
+                    brick.x += 0.125 * tileSize;
+                    brick.y += 0.125 * tileSize;
+                    brick.width = 0.75 * tileSize;
+                    brick.height = 0.75 * tileSize;
+                }
+
+                if (
+                    next_x < brick.x + brick.width &&
+                    next_x + mario.width > brick.x &&
+                    next_y <= brick.y + brick.height &&
+                    next_y + mario.height >= brick.y
+                ) {
+                    
+                    if(map[row][col] === 4)
+                    {
+                        map[row][col] = 0;
+                        continue;
+                    }    
+                    // Determine collision direction
+                    const bottomCollision = next_y + mario.height - brick.y;
+                    const topCollision = brick.y + brick.height - next_y;
+                    const rightCollision = next_x + mario.width - brick.x;
+                    const leftCollision = brick.x + brick.width - next_x;
+    
+                    // Resolve collision based on direction
+                    if (bottomCollision < topCollision && bottomCollision < rightCollision && bottomCollision < leftCollision) {
+                        // Mario hits the bottom of the brick
+                        if(mario.dy >= 0)
+                        {
+                            mario.dy = 0;
+                            mario.jumping = false;
+                        }
+                        next_y = brick.y - mario.height;
+                        if(map[row][col] === 7)
+                        {
+                            mario.onPipe = true;
+                        }
+                    } else if (topCollision < bottomCollision && topCollision < rightCollision && topCollision < leftCollision) {
+                        // Mario hits the top of the brick
+                        if(topCollision != 0)
+                        {
+                            mario.dy = 0;
+                            mario.jumping = false;
+                            next_y = brick.y + brick.height;
+                            if(map[row][col] === 6)
+                            {
+                                if(map[row-2][col] === 8)
+                                {
+                                    yahahaAudio.play();
+                                    playAudio = true;
+                                    map[row-2][col] = 9;
+                                }
+                            }
+                        }
+                        mario.underBrick = true;
+                    } else if (rightCollision < leftCollision && rightCollision < topCollision && rightCollision < bottomCollision) {
+                        // Mario hits the right side of the brick
+                        //mario.dx = 0;
+                        viewport_speed = 0;
+                        next_x = brick.x - mario.width;
+                    } else if (leftCollision < rightCollision && leftCollision < topCollision && leftCollision < bottomCollision) {
+                        // Mario hits the left side of the brick
+                        //mario.dx = 0;
+                        viewport_speed = 0;
+                        next_x = brick.x + brick.width;
+                    }
+                    
+                    // Check if Mario is on the ground
+                    if(next_y + mario.height === brick.y)
+                    {
+                        on_ground = true;
+                    }
+                }
+                else
+                {
+                }
+            }
+        }
+    }
+
+    if(mario.getOut&&!mario.underBrick&&!pressDown)
+    {
+        mario.getOut = true;
+        if(mario.height === 32){
+            mario.height = 64;
+            mario.y -= 32;
+            ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
+        }
+    }
+
+    mario.x = next_x;
+    mario.y = next_y;
+
+    if(mario.dx < 0 && mario.x < viewport + 400)
+    {
+        viewport_speed = -mario.speed;
+    }
+    if(mario.dx > 0 && mario.x > viewport + 400)
+    {
+        viewport_speed = mario.speed;
+    }
+
+    if(mario.x < 0)mario.x = 0;
+    if(mario.y + mario.height > canvas.height - 64)mario.y = canvas.height - 64 - mario.height;
+    viewport += viewport_speed;
+    if(viewport < 0)viewport = 0;
+    //debugOutput.innerHTML = mario.dy;
+
+    requestAnimationFrame(draw);
+}
+
+draw();
