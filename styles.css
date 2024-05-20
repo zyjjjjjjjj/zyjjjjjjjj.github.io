@@ -3,6 +3,7 @@ body {
   font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
+  background-color:#989898;
 }
 
 header {
@@ -63,17 +64,19 @@ nav ul li:hover a {
 }
 
 main {
-  margin: 0;
+  margin: auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  height: calc(100vh - 65px);
+  max-width: calc(calc(100vh - 65px) / 0.6);
   background: linear-gradient(to top, rgb(96, 48, 0) 50%, rgb(86, 121, 186) 50%);
-  /* background-color: #87CEEB;  Sky blue background */
+  /* background-color: #87CEEB; background: linear-gradient(to top, rgb(96, 48, 0) 50%, rgb(86, 121, 186) 50%); Sky blue background */
 }
 
 canvas {
   width: 100%;
+  max-width: calc(calc(100vh - 65px) / 0.6);
   border: 0px solid #000;
 }
 
@@ -118,6 +121,10 @@ canvas {
     margin: 0px 0;
     text-align: center;
   }
+
+  main {
+    height: calc(100vh - 48px);
+  }
 }
 
 @media (max-width: 576px) {
@@ -132,5 +139,9 @@ canvas {
 
   nav ul {
     top: 36px;
+  }
+
+  main {
+    height: calc(100vh - 38px);
   }
 }
