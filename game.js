@@ -4,8 +4,11 @@ const ctx = canvas.getContext('2d');
 const debugOutput = document.getElementById("debugOutput");
 
 // Load images
-const marioImg = new Image();
-marioImg.src = 'res/mario.png'; // Replace 'mario.png' with your Mario image file path
+const marioRightImg = new Image();
+marioRightImg.src = 'res/mario.png'; // Replace 'mario.png' with your Mario image file path
+const marioLeftImg = new Image();
+marioLeftImg.src = 'res/marioLeft.png'; // Replace 'mario.png' with your Mario image file path
+let marioImg = marioRightImg;
 
 const brickImg = new Image();
 brickImg.src = 'res/brick.png'; // Replace 'brick.png' with your brick image file path
@@ -147,12 +150,12 @@ function handleInput() {
 
     if(pressRight&&!pressLeft)
     {
-        marioImg.src = 'res/mario.png'
+        marioImg = marioRightImg;
         mario.dx = mario.speed;
     }
     else if(pressLeft&&!pressRight)
     {
-        marioImg.src = 'res/marioLeft.png'
+        marioImg = marioLeftImg;
         mario.dx = -mario.speed;
     }
     else{
