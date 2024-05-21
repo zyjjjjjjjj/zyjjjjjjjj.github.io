@@ -5,10 +5,16 @@ const debugOutput = document.getElementById("debugOutput");
 
 // Load images
 const marioRightImg = new Image();
-marioRightImg.src = 'res/mario.png'; // Replace 'mario.png' with your Mario image file path
+marioRightImg.src = 'res/mario.png'; 
 const marioLeftImg = new Image();
-marioLeftImg.src = 'res/marioLeft.png'; // Replace 'mario.png' with your Mario image file path
+marioLeftImg.src = 'res/marioLeft.png'; 
 let marioImg = marioRightImg;
+
+const marioJumpLeftImg = new Image();
+marioJumpLeftImg.src = 'res/marioJumpLeft.png'; 
+const marioJumpRightImg = new Image();
+marioJumpRightImg.src = 'res/marioJump.png'; 
+let marioJumpImg = marioJumpRightImg;
 
 const brickImg = new Image();
 brickImg.src = 'res/brick.png'; // Replace 'brick.png' with your brick image file path
@@ -38,11 +44,11 @@ var playAudio = false;
 const tileSize = 32; // Size of each tile
 const map = [
     [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 , 0, 0, 0, 4, 4, 0, 0, 0, 0, 4, ],
-    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 0, 4, 0, 0, 0, 0, 4, 4, 0, 0, 4, 4, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0, 0, 0, 4 , 4, 4, 0, 4, 4, 0, 0, 0, 4, 0, ],
-    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 4, 0, 4, 4, 0 , 0, 0, 4, 0, 0, 0, 0, 4, 0, 0, 0, ],
-    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 4, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, 0, 4, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0 , 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, ],
-    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0 , 0, 0, 4, 0, 0, 0, 0, 4, 0, 0, 0, ],
-    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 4, 4, 4, 0, 4, 4, 4, 0, 0, 4, 4, 0, 0, 4, 4, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0 , 0, 4, 0, 0, 0, 0, 0, 0, 4, 0, 0, ],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0, 0, 0, 4 , 4, 4, 0, 4, 4, 0, 0, 0, 4, 0, ],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 4, 0, 4, 4, 0 , 0, 0, 4, 0, 0, 0, 0, 4, 0, 0, 0, ],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 4, 4, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0 , 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, ],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0 , 0, 0, 4, 0, 0, 0, 0, 4, 0, 0, 0, ],
+    [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 4, 4, 4, 0, 4, 4, 4, 0, 4, 4, 4, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0 , 0, 4, 0, 0, 0, 0, 0, 0, 4, 0, 0, ],
     [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 4 , 4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, ],
     [5, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 , 5, 0, 0, 0],
     [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 , 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -128,7 +134,7 @@ function handleInput() {
         if(mario.height === 64&&!mario.onPipe){
             mario.height = 32;
             mario.y += 32;
-            ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
+            //ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
         }
         if(mario.onPipe)
         {
@@ -144,7 +150,7 @@ function handleInput() {
         if(mario.height === 32&&!mario.underBrick){
             mario.height = 64;
             mario.y -= 32;
-            ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
+            //ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
         }
     }
 
@@ -155,11 +161,13 @@ function handleInput() {
     if(pressRight&&!pressLeft)
     {
         marioImg = marioRightImg;
+        marioJumpImg = marioJumpRightImg;
         mario.dx = mario.speed;
     }
     else if(pressLeft&&!pressRight)
     {
         marioImg = marioLeftImg;
+        marioJumpImg = marioJumpLeftImg;
         mario.dx = -mario.speed;
     }
     else{
@@ -232,7 +240,10 @@ function draw() {
 
 
     // Draw Mario
-    ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
+    if(mario.jumping)
+        ctx.drawImage(marioJumpImg, mario.x - viewport, mario.y, mario.width, mario.height);
+    else
+        ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
 
     // Update Mario's position
     //mario.x += mario.dx;
@@ -302,6 +313,8 @@ function draw() {
                     // Resolve collision based on direction
                     if (bottomCollision < topCollision && bottomCollision < rightCollision && bottomCollision < leftCollision) {
                         // Mario hits the bottom of the brick
+                        if(map[row][col] === 10)
+                            continue;
                         if(mario.dy >= 0)
                         {
                             mario.dy = 0;
@@ -316,6 +329,10 @@ function draw() {
                         // Mario hits the top of the brick
                         if(topCollision != 0)
                         {
+                            if(map[row][col] === 10 && mario.dy < 0)
+                            {
+                                map[row][col] = 5;
+                            }
                             mario.dy = 0;
                             mario.jumping = false;
                             next_y = brick.y + brick.height;
@@ -328,20 +345,20 @@ function draw() {
                                     map[row-2][col] = 9;
                                 }
                             }
-                            if(map[row][col] === 10)
-                            {
-                                map[row][col] = 5;
-                            }
                         }
                         mario.underBrick = true;
                     } else if (rightCollision < leftCollision && rightCollision < topCollision && rightCollision < bottomCollision) {
                         // Mario hits the right side of the brick
                         //mario.dx = 0;
+                        if(map[row][col] === 10)
+                        continue;
                         viewport_speed = 0;
                         next_x = brick.x - mario.width;
                     } else if (leftCollision < rightCollision && leftCollision < topCollision && leftCollision < bottomCollision) {
                         // Mario hits the left side of the brick
                         //mario.dx = 0;
+                        if(map[row][col] === 10)
+                        continue;
                         viewport_speed = 0;
                         next_x = brick.x + brick.width;
                     }
