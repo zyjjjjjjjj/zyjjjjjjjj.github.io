@@ -75,6 +75,7 @@ let mario = {
     speed: 2,
     jumping: false,
     onPipe: false,
+    onGround: false,
     underBrick: false,
     getOut: false
 };
@@ -104,9 +105,10 @@ function handleKeyDown(e) {
         pressLeft = true;
     } else if (e.key === ' '||e.key === 'ArrowUp') { // Space key for jumping
         pressUp = true;
-        if (!mario.jumping) {
+        if (mario.onGround) {
             mario.dy = -9;
             mario.jumping = true;
+            mario.onGround = false;
         }
     }else if (e.key === 'ArrowDown') {
         pressDown = true;
@@ -251,15 +253,15 @@ function draw() {
     let next_x = mario.x + mario.dx;
     let next_y = mario.y + mario.dy;
 
-    let on_ground = false;
     mario.onPipe = false;
     mario.getOut = mario.underBrick;
     mario.underBrick = false
 
     // Gravity
-    if (next_y + mario.height < canvas.height && !on_ground) {
+    if (next_y + mario.height < canvas.height) {
         mario.dy += 0.3 ; // Gravity
-        mario.jumping = true;
+        mario.onGround = false;
+        //mario.jumping = true;
     } else {
         mario.dy = 0;
         mario.jumping = false;
@@ -293,11 +295,11 @@ function draw() {
                 }
 
                 if (
-                    next_x < brick.x + brick.width &&
-                    next_x + mario.width > brick.x &&
-                    next_y <= brick.y + brick.height &&
-                    next_y + mario.height >= brick.y
-                ) {
+                    next_x < (brick.x + brick.width) &&
+                    (next_x + mario.width) > brick.x &&
+                    next_y <= (brick.y + brick.height) &&
+                    (next_y + mario.height) >= brick.y
+                ){
                     
                     if(map[row][col] === 4)
                     {
@@ -318,7 +320,7 @@ function draw() {
                         if(mario.dy >= 0)
                         {
                             mario.dy = 0;
-                            mario.jumping = false;
+                            //mario.jumping = false;
                         }
                         next_y = brick.y - mario.height;
                         if(map[row][col] === 7)
@@ -327,14 +329,14 @@ function draw() {
                         }
                     } else if (topCollision < bottomCollision && topCollision < rightCollision && topCollision < leftCollision) {
                         // Mario hits the top of the brick
-                        if(topCollision != 0)
+                        if(topCollision != 0  && mario.dy <= 0)
                         {
-                            if(map[row][col] === 10 && mario.dy < 0)
+                            if(map[row][col] === 10)
                             {
                                 map[row][col] = 5;
                             }
                             mario.dy = 0;
-                            mario.jumping = false;
+                            //mario.jumping = false;
                             next_y = brick.y + brick.height;
                             if(map[row][col] === 6)
                             {
@@ -366,7 +368,11 @@ function draw() {
                     // Check if Mario is on the ground
                     if(next_y + mario.height === brick.y)
                     {
-                        on_ground = true;
+                        mario.onGround = true;
+                        //on_ground = true;
+                        mario.jumping = false;
+                    }
+                    else{
                     }
                 }
                 else
