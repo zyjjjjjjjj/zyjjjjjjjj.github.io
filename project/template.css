@@ -86,7 +86,7 @@ body {
 
   main {
     padding: 20px;
-    max-width: 800px;
+    max-width: 1000px;
     margin: 0 auto;
     line-height: 1.6;
   }
@@ -125,6 +125,7 @@ body {
   /* 项目视频样式 */
   .project-video {
     margin-bottom: 20px;
+    width: 80%;
   }
   
   .project-video h2 {

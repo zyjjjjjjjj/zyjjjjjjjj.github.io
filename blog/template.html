@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Title</title>
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <header>
+    <a href="project.html" class="back">Back</a>
+    <nav>
+      <ul id="nav-list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../resume/resume.html">About Me</a></li>
+        <li><a href="project.html">Project</a></li>
+        <li><a href="../blog/blog.html">Blog</a></li>
+        <li><a href="../gamewall/index.html">Game Wall</a></li>
+        <li><a href="../contact/contact.html">Contact Me</a></li>
+      </ul>
+      <div class="menu-icon" id="menu-icon">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="header-image">
+      <img src="template.jpg" alt="Project Header Image">
+    </section>
+
+    <section class="project-info">
+      <h1>Project Title</h1>
+      <p><strong>Date:</strong> January 1, 2023</p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/your-repo" target="_blank">Project Repository</a></p>
+    </section>
+
+    <section class="project-video">
+      <h2>Introduction Video</h2>
+      <div class="video-container">
+        <iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=895976473&bvid=BV16A4y1X7vg&cid=583162503&p=1" 
+          frameborder="no" 
+          framespacing="0" 
+          allowfullscreen="true">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="project-description">
+      <h2>Project Description</h2>
+      <p>Your project description goes here. You can include details about the project's purpose, features, and any other relevant information.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent vel ligula scelerisque, vehicula dui eu, fermentum velit. Phasellus ac vestibulum dui, at dignissim ligula. Sed accumsan sagittis quam non dignissim. Quisque eu lectus sed turpis feugiat tincidunt. Suspendisse potenti. Sed sollicitudin scelerisque risus, et molestie lectus venenatis et. Nulla facilisi. Proin tincidunt lacus ut purus pharetra aliquet. Donec sed orci ut massa varius vestibulum. Integer nec mauris risus.</p>
+      <!-- Add more paragraphs as needed -->
+    </section>
+
+    <section class="project-comment">
+      <div id="disqus_thread"></div>
+        <script>
+            /**
+            *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+            *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+            /*
+            var disqus_config = function () {
+            this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+            this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+            };
+            */
+            (function() { // DON'T EDIT BELOW THIS LINE
+            var d = document, s = d.createElement('script');
+            s.src = 'https://zyj.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+            })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 Yanju Zhou. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script id="dsq-count-scr" src="//zyj.disqus.com/count.js" async></script>
+</body>
+</html>

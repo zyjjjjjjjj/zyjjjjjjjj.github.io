@@ -62,12 +62,54 @@ background-color: #e4000f;
 color:#fff;
 }
 
-main a{
-    font-size: 50px;
+.projects-container {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-around; /* Adjust based on your preference */
+margin:20px;
+}
+
+.project {
+width: 23%; /* Adjust based on how many projects per row you want */
+margin-bottom: 20px;
+box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+border-radius: 10px;
+overflow: hidden;
+transition: transform 0.2s ease-in-out;
+}
+
+.project img {
+width: 100%; /* Makes image responsive */
+height: auto;
+}
+
+.project a {
+text-decoration: none;
+}
+
+.project h2 {
+font-size: 20px;
+text-align: center;
+color: #333;
+transition: color 0.2s ease-in-out;
+}
+
+.project:hover {
+transform: scale(1.15); 
+box-shadow: 0 2px 15px rgba(228, 0, 15, 0.2);
+}
+
+.project:hover h2 {
+color: rgb(228, 0, 15);
 }
 
 /* 响应式设计 */
 @media (max-width: 768px) {
+
+
+    .project {
+    width: 40%;
+    }
 
 header h1 {
     font-size:large;
@@ -98,6 +140,10 @@ nav ul li {
 }
 
 @media (max-width: 576px) {
+
+.project {
+    width: 90%;
+    }
 
 .menu-icon {
     padding: 5px 10px;
