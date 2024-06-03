@@ -27,7 +27,7 @@ marioRunLeft3Img.src = 'res/marioRunLeft3.png';
 const marioJumpLeftImg = new Image();
 marioJumpLeftImg.src = 'res/marioJumpLeft.png'; 
 const marioJumpRightImg = new Image();
-marioJumpRightImg.src = 'res/marioJump.png'; 
+marioJumpRightImg.src = 'res/marioJumpRight.png'; 
 let marioJumpImg = marioJumpRightImg;
 
 const brickImg = new Image();
