@@ -185,31 +185,31 @@ function handleInput() {
 
     if(pressRight&&!pressLeft)
     {
-        if(frame/10 < 1)
+        if(frame/20 < 1)
             marioImg = marioRunRight1Img;
-        else if(frame/10 < 2)
+        else if(frame/20 < 2)
             marioImg = marioRunRight2Img;
-        else if(frame/10 < 3)
+        else if(frame/20 < 3)
             marioImg = marioRunRight3Img;
         //marioImg = marioRightImg;
         marioJumpImg = marioJumpRightImg;
         mario.dx = mario.speed;
         mario.direction = 'right';
-        frame = (frame + 1) % 30;
+        frame = (frame + 1) % 60;
     }
     else if(pressLeft&&!pressRight)
     {
-        if(frame/10 < 1)
+        if(frame/20 < 1)
             marioImg = marioRunLeft1Img;
-        else if(frame/10 < 2)
+        else if(frame/20 < 2)
             marioImg = marioRunLeft2Img;
-        else if(frame/10 < 3)
+        else if(frame/20 < 3)
             marioImg = marioRunLeft3Img;
        //marioImg = marioLeftImg;
         marioJumpImg = marioJumpLeftImg;
         mario.dx = -mario.speed;
         mario.direction = 'left';
-        frame = (frame + 1) % 30;
+        frame = (frame + 1) % 60;
     }
     else{
         mario.dx = 0;
@@ -362,6 +362,8 @@ function draw() {
                         map[row][col] = 0;
                         continue;
                     }    
+                    if(map[row][col] > 10)
+                        continue;
                     // Determine collision direction
                     const bottomCollision = next_y + mario.height - brick.y;
                     const topCollision = brick.y + brick.height - next_y;
@@ -371,10 +373,6 @@ function draw() {
                     // Resolve collision based on direction
                     if (bottomCollision < topCollision && bottomCollision < rightCollision && bottomCollision < leftCollision) {
                         // Mario hits the bottom of the brick
-                        if(map[row][col] > 10)
-                            continue;
-                        if(map[row][col] === 10)
-                            continue;
                         if(mario.dy >= 0)
                         {
                             mario.dy = 0;
@@ -389,8 +387,6 @@ function draw() {
                         // Mario hits the top of the brick
                         if(topCollision != 0  && mario.dy <= 0)
                         {
-                            if(map[row][col] > 10)
-                                continue;
                             if(map[row][col] === 10)
                             {
                                 map[row][col] = 5;
@@ -412,8 +408,6 @@ function draw() {
                     } else if (rightCollision < leftCollision && rightCollision < topCollision && rightCollision < bottomCollision) {
                         // Mario hits the right side of the brick
                         //mario.dx = 0;
-                        if(map[row][col] > 10)
-                            continue;
                         if(map[row][col] === 10)
                             continue;
                         viewport_speed = 0;
@@ -421,8 +415,6 @@ function draw() {
                     } else if (leftCollision < rightCollision && leftCollision < topCollision && leftCollision < bottomCollision) {
                         // Mario hits the left side of the brick
                         //mario.dx = 0;
-                        if(map[row][col] > 10)
-                            continue;
                         if(map[row][col] === 10)
                             continue;
                         viewport_speed = 0;
