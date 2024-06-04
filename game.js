@@ -58,9 +58,7 @@ const yahahaImg = new Image();
 yahahaImg.src = 'res/yahaha.png';
 
 var yahahaAudio = new Audio('res/yahaha.mp3');
-yahahaAudio.preload = 'auto';
 var byeAudio = new Audio('res/bye.mp3');
-byeAudio.preload = 'auto';
 var playAudio = false;
 
 // Game variables
@@ -401,6 +399,7 @@ function draw() {
                             {
                                 if(map[row-2][col] === 8)
                                 {
+                                    yahahaAudio.volume = 1;
                                     yahahaAudio.play();
                                     playAudio = true;
                                     map[row-2][col] = 9;
