@@ -99,36 +99,36 @@ body {
   }
   
   /* 项目信息样式 */
-  .project-info {
+  .blog-info {
     margin-bottom: 20px;
   }
   
-  .project-info h1 {
+  .blog-info h1 {
     font-size: 2em;
     margin-bottom: 10px;
     text-align: center;
   }
   
-  .project-info p {
+  .blog-info p {
     margin: 5px 0;
   }
   
-  .project-info a {
+  .blog-info a {
     color: #007bff;
     text-decoration: none;
   }
   
-  .project-info a:hover {
+  .blog-info a:hover {
     text-decoration: underline;
   }
   
   /* 项目视频样式 */
-  .project-video {
+  .blog-video {
     margin-bottom: 20px;
     width: 80%;
   }
   
-  .project-video h2 {
+  .blog-video h2 {
     font-size: 1.5em;
     margin-bottom: 10px;
   }
@@ -151,11 +151,11 @@ body {
   }
   
   /* 项目描述样式 */
-  .project-description {
+  .blog-description {
     margin-bottom: 20px;
   }
   
-  .project-description h2 {
+  .blog-description h2 {
     font-size: 1.5em;
     margin-bottom: 10px;
   }
