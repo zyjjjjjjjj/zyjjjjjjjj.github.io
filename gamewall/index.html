@@ -214,19 +214,7 @@ function showDetails(productItem) {
     document.getElementById('modalDescription').textContent = info.querySelector('.description').textContent;
     document.getElementById('productModal').style.display = 'flex';
 }
-/*
-document.querySelectorAll('.product-info button').forEach(button => {
-    button.onclick = function() {
-        var product = this.parentElement;
-        document.getElementById('modalTitle').textContent = product.querySelector('h2').textContent;
-        document.getElementById('modalScore').textContent = product.querySelector('.score').textContent;
-        document.getElementById('modalDate').textContent = product.querySelector('.date').textContent;
-        document.getElementById('modalDescription').textContent = product.querySelector('.description').textContent;  // 显示详细描述
 
-        document.getElementById('productModal').style.display = 'flex';  // 显示模态窗口
-    };
-});
-*/
 document.querySelector('.close-button').onclick = function() {
     document.getElementById('productModal').style.display = 'none';  // 隐藏模态窗口
 };
@@ -266,7 +254,7 @@ function toPage(dir) {
 }
 
 function sortProducts() {
-    console.log("Sorting products...");
+    //console.log("Sorting products...");
     var productList = document.getElementById('productList');
     var products = Array.from(productList.getElementsByClassName('product-item'));
     var sortBy = document.getElementById('sortSelect').value;
@@ -279,21 +267,21 @@ function sortProducts() {
             var scoreTextB = b.querySelector('.score').textContent; // "评分:0/10"
             valueA = parseFloat(scoreTextA.match(/(\d+\.?\d*)\/10/)[1]);
             valueB = parseFloat(scoreTextB.match(/(\d+\.?\d*)\/10/)[1]);
-            console.log(`Comparing scores: ${valueA} vs ${valueB}`);
+            //console.log(`Comparing scores: ${valueA} vs ${valueB}`);
             return valueB - valueA;
         } else if (sortBy === 'date') {
             var dateTextA = a.querySelector('.date').textContent; // "首次游玩日期:YYYY.MM"
             var dateTextB = b.querySelector('.date').textContent;
             valueA = new Date(dateTextA.replace('首次游玩日期:', '').replace(/\./g, '-'));
             valueB = new Date(dateTextB.replace('首次游玩日期:', '').replace(/\./g, '-'));
-            console.log(`Comparing dates: ${valueA} vs ${valueB}`);
+            //console.log(`Comparing dates: ${valueA} vs ${valueB}`);
             return valueA - valueB;
         }
 
         return 0; // Fallback in case of unexpected sortBy value
     });
 
-    console.log("Sorted products:", products);
+    //console.log("Sorted products:", products);
 
     // Clear the current list
     while (productList.firstChild) {
@@ -305,7 +293,7 @@ function sortProducts() {
         productList.appendChild(product);
     });
 
-    console.log("Reordered products in DOM");
+    //console.log("Reordered products in DOM");
 
     toPage(1);
 }
