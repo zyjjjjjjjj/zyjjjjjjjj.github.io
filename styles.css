@@ -147,7 +147,7 @@ canvas {
     height: calc(100vh - 48px);
   }
 
-  main button{
+  main div{
     display:block;
   }
 }
