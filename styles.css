@@ -66,6 +66,7 @@ nav ul li:hover a {
 main {
   margin: auto;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   height: calc(100vh - 65px);
@@ -73,6 +74,18 @@ main {
   background: linear-gradient(to top, rgb(96, 48, 0) 50%, rgb(86, 121, 186) 50%);
   /* background-color: #87CEEB; background: linear-gradient(to top, rgb(96, 48, 0) 50%, rgb(86, 121, 186) 50%); Sky blue background */
 }
+
+button {
+  width: 80px; /* 按钮宽度 */
+  height: 80px; /* 按钮高度 */
+  font-size: 20px; /* 文字大小 */
+  margin: 10px;
+}
+
+#up { top: 20px; left: 100px; }
+#down { top: 180px; left: 100px; }
+#left { top: 100px; left: 20px; }
+#right { top: 100px; left: 180px; }
 
 canvas {
   width: 100%;

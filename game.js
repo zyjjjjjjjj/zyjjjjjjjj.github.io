@@ -165,6 +165,14 @@ function handleKeyUp(e) {
     }
 }
 
+document.getElementById('right').addEventListener('touchstart', function() {
+    pressRight = true;
+});
+
+document.getElementById('right').addEventListener('touchend', function() {
+    pressRight = false;
+});
+
 let delta_frame = 1;
 function handleInput() {
     if(pressDown)
