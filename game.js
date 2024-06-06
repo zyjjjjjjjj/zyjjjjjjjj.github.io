@@ -203,13 +203,13 @@ document.getElementById('up').addEventListener('touchend', function() {
 });
 
 document.getElementById('down').addEventListener('touchstart', function() {
+    window.open(pipeLink);
     if(mario.onPipe)
     {
         pressDown = false;
         pressRight = false;
         pressLeft = false;
         pressUp = false;
-        window.open(pipeLink);
     }
     pressDown = true;
 });
