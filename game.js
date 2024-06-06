@@ -68,9 +68,7 @@ const yahahaImg = new Image();
 yahahaImg.src = 'res/yahaha.png';
 
 var yahahaAudio = new Audio('res/yahaha.mp3');
-yahahaAudio.load();
 var byeAudio = new Audio('res/bye.mp3');
-byeAudio.load();
 var playAudio = false;
 
 var pipeLink;
@@ -168,6 +166,7 @@ function handleKeyUp(e) {
 }
 
 document.getElementById('right').addEventListener('touchstart', function() {
+    byeAudio.load();
     pressRight = true;
 });
 
@@ -184,6 +183,7 @@ document.getElementById('left').addEventListener('touchend', function() {
 });
 
 document.getElementById('up').addEventListener('touchstart', function() {
+    yahahaAudio.load();
     pressUp = true;
     if (mario.onGround) {
         mario.dy = -9;
