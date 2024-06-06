@@ -204,6 +204,14 @@ document.getElementById('up').addEventListener('touchend', function() {
 
 document.getElementById('down').addEventListener('touchstart', function() {
     pressDown = true;
+    if(mario.onPipe)
+        {
+            pressDown = false;
+            pressRight = false;
+            pressLeft = false;
+            pressUp = false;
+            window.open(pipeLink);
+        }
 });
 
 document.getElementById('down').addEventListener('touchend', function() {

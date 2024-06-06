@@ -83,17 +83,17 @@ button {
   height: 10vw; /* 按钮高度 */
   font-size: 20px; /* 文字大小 */
   margin: 10px;
-  position:absolute;
+  position:fixed;
   user-select: none; /* 防止文本选择 */
   -webkit-user-select: none; /* 针对老版本Safari */
   -moz-user-select: none; /* 针对Firefox */
   -ms-user-select: none; /* 针对IE */
 }
 
-#up { top: calc(70vh - 7.5vw); left: 80vw; }
-#down { top: calc(70vh + 7.5vw); left: 80vw; }
-#left { top: 70vh; left: 5vw; }
-#right { top: 70vh; left: 20vw; }
+#up { top: calc(80vh - 7.5vw); left: 80vw; }
+#down { top: calc(80vh + 7.5vw); left: 80vw; }
+#left { top: 80vh; left: 5vw; }
+#right { top: 80vh; left: 20vw; }
 
 canvas {
   width: 100%;
