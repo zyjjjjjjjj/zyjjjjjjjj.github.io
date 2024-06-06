@@ -68,7 +68,9 @@ const yahahaImg = new Image();
 yahahaImg.src = 'res/yahaha.png';
 
 var yahahaAudio = new Audio('res/yahaha.mp3');
+yahahaAudio.load();
 var byeAudio = new Audio('res/bye.mp3');
+byeAudio.load();
 var playAudio = false;
 
 var pipeLink;
@@ -183,7 +185,6 @@ document.getElementById('left').addEventListener('touchend', function() {
 
 document.getElementById('up').addEventListener('touchstart', function() {
     pressUp = true;
-    yahahaAudio.load();
     if (mario.onGround) {
         mario.dy = -9;
         mario.jumping = true;
