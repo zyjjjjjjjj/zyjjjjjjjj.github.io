@@ -183,6 +183,7 @@ document.getElementById('left').addEventListener('touchend', function() {
 
 document.getElementById('up').addEventListener('touchstart', function() {
     pressUp = true;
+    yahahaAudio.load();
     if (mario.onGround) {
         mario.dy = -9;
         mario.jumping = true;
