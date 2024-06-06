@@ -93,6 +93,7 @@ button {
   -webkit-user-select: none; /* 针对老版本Safari */
   -moz-user-select: none; /* 针对Firefox */
   -ms-user-select: none; /* 针对IE */
+  text-align: center;
 }
 
 #up { top: calc(70vh - 7.5vw); left: 80vw; }

@@ -487,7 +487,6 @@ function draw() {
                             {
                                 if(map[row-2][col] === 8)
                                 {
-                                    yahahaAudio.volume = 1;
                                     yahahaAudio.play();
                                     playAudio = true;
                                     map[row-2][col] = 9;
