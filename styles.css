@@ -73,12 +73,17 @@ main {
   max-width: calc(calc(100vh - 65px) / 0.6);
   background: linear-gradient(to top, rgb(96, 48, 0) 50%, rgb(86, 121, 186) 50%);
   /* background-color: #87CEEB; background: linear-gradient(to top, rgb(96, 48, 0) 50%, rgb(86, 121, 186) 50%); Sky blue background */
+  user-select: none; /* 防止文本选择 */
+  -webkit-user-select: none; /* 针对老版本Safari */
+  -moz-user-select: none; /* 针对Firefox */
+  -ms-user-select: none; /* 针对IE */
 }
 
 main div{
   display:none;
 }
 button {
+  background-color: #989898;
   width: 10vw; /* 按钮宽度 */
   height: 10vw; /* 按钮高度 */
   font-size: 20px; /* 文字大小 */
