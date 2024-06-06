@@ -75,7 +75,7 @@ main {
   /* background-color: #87CEEB; background: linear-gradient(to top, rgb(96, 48, 0) 50%, rgb(86, 121, 186) 50%); Sky blue background */
 }
 
-main button{
+main div{
   display:none;
 }
 button {
