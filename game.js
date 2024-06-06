@@ -147,6 +147,14 @@ function handleKeyDown(e) {
         }
     }else if (e.key === 'ArrowDown') {
         pressDown = true;
+        if(mario.onPipe)
+        {
+            pressDown = false;
+            pressRight = false;
+            pressLeft = false;
+            pressUp = false;
+            window.open(pipeLink);
+        }
     }
 }
  
@@ -210,14 +218,6 @@ function handleInput() {
             mario.height = 32;
             mario.y += 32;
             //ctx.drawImage(marioImg, mario.x - viewport, mario.y, mario.width, mario.height);
-        }
-        if(mario.onPipe)
-        {
-            pressDown = false;
-            pressRight = false;
-            pressLeft = false;
-            pressUp = false;
-            window.open(pipeLink);
         }
     }
     else
