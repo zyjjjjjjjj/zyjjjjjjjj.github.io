@@ -76,16 +76,17 @@ main {
 }
 
 button {
-  width: 80px; /* 按钮宽度 */
-  height: 80px; /* 按钮高度 */
+  width: 10vw; /* 按钮宽度 */
+  height: 10vw; /* 按钮高度 */
   font-size: 20px; /* 文字大小 */
   margin: 10px;
+  position:absolute;
 }
 
-#up { top: 20px; left: 100px; }
-#down { top: 180px; left: 100px; }
-#left { top: 100px; left: 20px; }
-#right { top: 100px; left: 180px; }
+#up { top: calc(80vh - 7.5vw); left: 85vw; }
+#down { top: calc(80vh + 7.5vw); left: 85vw; }
+#left { top: 80vh; left: 0vw; }
+#right { top: 80vh; left: 20vw; }
 
 canvas {
   width: 100%;

@@ -173,6 +173,35 @@ document.getElementById('right').addEventListener('touchend', function() {
     pressRight = false;
 });
 
+document.getElementById('left').addEventListener('touchstart', function() {
+    pressLeft = true;
+});
+
+document.getElementById('left').addEventListener('touchend', function() {
+    pressLeft = false;
+});
+
+document.getElementById('up').addEventListener('touchstart', function() {
+    pressUp = true;
+    if (mario.onGround) {
+        mario.dy = -9;
+        mario.jumping = true;
+        mario.onGround = false;
+    }
+});
+
+document.getElementById('up').addEventListener('touchend', function() {
+    pressUp = false;
+});
+
+document.getElementById('down').addEventListener('touchstart', function() {
+    pressDown = true;
+});
+
+document.getElementById('down').addEventListener('touchend', function() {
+    pressDown = false;
+});
+
 let delta_frame = 1;
 function handleInput() {
     if(pressDown)
