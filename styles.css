@@ -90,10 +90,10 @@ button {
   -ms-user-select: none; /* 针对IE */
 }
 
-#up { top: calc(80vh - 7.5vw); left: 80vw; }
-#down { top: calc(80vh + 7.5vw); left: 80vw; }
-#left { top: 80vh; left: 5vw; }
-#right { top: 80vh; left: 20vw; }
+#up { top: calc(70vh - 7.5vw); left: 80vw; }
+#down { top: calc(70vh + 7.5vw); left: 80vw; }
+#left { top: 70vh; left: 5vw; }
+#right { top: 70vh; left: 20vw; }
 
 canvas {
   width: 100%;
