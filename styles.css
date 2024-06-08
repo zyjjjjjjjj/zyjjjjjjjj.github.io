@@ -88,7 +88,8 @@ button {
   width: 10vw; /* 按钮宽度 */
   height: 10vw; /* 按钮高度 */
   font-size: 20px; /* 文字大小 */
-  margin: 10px;
+  margin: 0px;
+  padding: 0;
   position:fixed;
   user-select: none; /* 防止文本选择 */
   -webkit-user-select: none; /* 针对老版本Safari */
@@ -97,8 +98,8 @@ button {
   text-align: center;
 }
 
-#up { top: calc(70vh - 7.5vw); left: 80vw; }
-#down { top: calc(70vh + 7.5vw); left: 80vw; }
+#up { top: calc(70vh - 7.5vw); left: 85vw; }
+#down { top: calc(70vh + 7.5vw); left: 85vw; }
 #left { top: 70vh; left: 5vw; }
 #right { top: 70vh; left: 20vw; }
 
