@@ -98,10 +98,10 @@ button {
   text-align: center;
 }
 
-#up { top: calc(80vh - 7.5vw); left: 80vw; }
-#down { top: calc(80vh + 7.5vw); left: 80vw; }
-#left { top: 80vh; left: 10vw; }
-#right { top: 80vh; left: 25vw; }
+#up { top: calc(75vh - 7.5vw); left: 80vw; }
+#down { top: calc(75vh + 7.5vw); left: 80vw; }
+#left { top: 75vh; left: 10vw; }
+#right { top: 75vh; left: 25vw; }
 
 canvas {
   width: 100%;
