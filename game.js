@@ -175,6 +175,7 @@ document.getElementById('right').addEventListener('touchend', function() {
 });
 
 document.getElementById('left').addEventListener('touchstart', function() {
+    yahahaAudio.load();
     pressLeft = true;
 });
 
