@@ -458,7 +458,7 @@ function draw() {
                             mario.onPipe = true;
                             if(map[row+1][col] === 0)
                             {
-                                pipeLink = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                                pipeLink = "trap.html"
                             }
                             else if(map[row+1][col] === 31)
                             {
