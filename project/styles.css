@@ -72,15 +72,17 @@ margin:20px;
 .project {
 width: 23%; /* Adjust based on how many projects per row you want */
 margin-bottom: 20px;
-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
 border-radius: 10px;
 overflow: hidden;
 transition: transform 0.2s ease-in-out;
+background-color: #fffcfc;
 }
 
 .project img {
 width: 100%; /* Makes image responsive */
 height: auto;
+box-shadow: 0 2px 15px rgba(115, 115, 115, 0.2);
 }
 
 .project a {
@@ -96,7 +98,7 @@ transition: color 0.2s ease-in-out;
 
 .project:hover {
 transform: scale(1.15); 
-box-shadow: 0 2px 15px rgba(228, 0, 15, 0.2);
+box-shadow: 0 2px 15px rgba(228, 0, 15, 0.3);
 }
 
 .project:hover h2 {

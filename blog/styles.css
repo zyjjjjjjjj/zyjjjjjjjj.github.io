@@ -3,6 +3,7 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+    background-color: #ececec;
   }
   
 header {
@@ -72,7 +73,7 @@ margin:20px;
 .blog {
 width: 23%; /* Adjust based on how many blogs per row you want */
 margin-bottom: 20px;
-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
 border-radius: 10px;
 overflow: hidden;
 transition: transform 0.2s ease-in-out;
@@ -81,6 +82,7 @@ transition: transform 0.2s ease-in-out;
 .blog img {
 width: 100%; /* Makes image responsive */
 height: auto;
+box-shadow: 0 2px 15px rgba(115, 115, 115, 0.2);
 }
 
 .blog a {
@@ -96,7 +98,7 @@ transition: color 0.2s ease-in-out;
 
 .blog:hover {
 transform: scale(1.15); 
-box-shadow: 0 2px 15px rgba(228, 0, 15, 0.2);
+box-shadow: 0 2px 15px rgba(228, 0, 15, 0.3);
 }
 
 .blog:hover h2 {
