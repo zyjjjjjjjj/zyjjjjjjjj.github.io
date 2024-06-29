@@ -447,6 +447,8 @@ function draw() {
                     // Resolve collision based on direction
                     if (bottomCollision < topCollision && bottomCollision < rightCollision && bottomCollision < leftCollision) {
                         // Mario hits the bottom of the brick
+                        if(map[row][col] === 10)
+                            continue;
                         if(mario.dy >= 0)
                         {
                             mario.dy = 0;
