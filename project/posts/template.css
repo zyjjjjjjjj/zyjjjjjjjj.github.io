@@ -155,9 +155,21 @@ body {
     margin-bottom: 20px;
   }
   
+  .project-description h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+  
   .project-description h2 {
     font-size: 1.5em;
     margin-bottom: 10px;
+  }
+
+  .project-description img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: 20px;
   }
   
   footer {
