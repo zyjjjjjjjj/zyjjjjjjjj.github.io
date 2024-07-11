@@ -17,7 +17,7 @@
             <label for="sortSelect">排序方式：</label>
             <select id="sortSelect">
                 <option value="score">按评分排序</option>
-                <option value="date">按首次游玩日期排序</option>
+                <option value="date">最近游玩</option>
             </select>
         </div>
     </header>
@@ -119,7 +119,7 @@
                 <h3 class="subTitle"></h3>
                 <p class="score">评分:6.5/10</p>
                 <p class="date">首次游玩日期:2023.09</p>
-                <p class="description" style="display:none;">画面不行，不爱看剧情，玩法无聊，没玩下去</p>
+                <p class="description" style="display:none;">画面不行，不爱看剧情，玩法无聊，玩了个开头就弃了</p>
             </div>
         </div>
         <div class="product-item" onclick="showDetails(this)">
@@ -169,7 +169,7 @@
                 <h3 class="subTitle"></h3>
                 <p class="score">评分:9/10</p>
                 <p class="date">首次游玩日期:2024.01</p>
-                <p class="description" style="display:none;">有时间再细写</p>
+                <p class="description" style="display:none;">本质还是一个大地图下的剧情游戏，缺少和世界环境的交互，没有探索感，大地图仅仅作为承载剧情的舞台，没有融入游戏玩法本身。节奏慢，追求拟真而牺牲了乐趣。与塞尔达相比的话，感觉世界没有被用心雕琢过，塞尔达是把大地图作为一个大型关卡来设计，而大镖客的地图就比较粗糙，跑图的过程没什么乐趣，变成了骑马模拟器。</p>
             </div>
         </div>
         <div class="product-item" onclick="showDetails(this)">
@@ -184,6 +184,42 @@
                     ～悪を滅し、来たれり～；科尔尼亚平原bgm：コルニアフィールド（昼）；后日谈bgm：
                     So We Sing），后日谈看得颇为感慨（只看了一个结局）。喜欢配装备的人应该会很沉迷,
                      让人回想起了曾经玩原神配圣遗物的快乐
+                </p>
+            </div>
+        </div>
+        <div class="product-item" onclick="showDetails(this)">
+            <img src="res/last-of-us-2---button-2020-1583430650540.webp" alt="photo">
+            <div class="product-info">
+                <h2 class="title">The Last of Us</h2>
+                <h3 class="subTitle">Part II</h3>
+                <p class="score">评分:--/10</p>
+                <p class="date">首次游玩日期:2024.04</p>
+                <p class="description" style="display:none;">
+                    还没玩完，目前体验和前一步、部比较同质化
+                </p>
+            </div>
+        </div>
+        <div class="product-item" onclick="showDetails(this)">
+            <img src="res/animal-well-button-1644517690329.webp" alt="photo">
+            <div class="product-info">
+                <h2 class="title">Animal Well</h2>
+                <h3 class="subTitle"></h3>
+                <p class="score">评分:--/10</p>
+                <p class="date">首次游玩日期:2024.05</p>
+                <p class="description" style="display:none;">
+                    还没玩完，感觉有点难，容易高血压
+                </p>
+            </div>
+        </div>
+        <div class="product-item" onclick="showDetails(this)">
+            <img src="res/god-of-war-2018-1652716403586.webp" alt="photo">
+            <div class="product-info">
+                <h2 class="title">God of War</h2>
+                <h3 class="subTitle"></h3>
+                <p class="score">评分:--/10</p>
+                <p class="date">首次游玩日期:2024.07</p>
+                <p class="description" style="display:none;">
+                    还没玩完，感觉还行
                 </p>
             </div>
         </div>
@@ -252,6 +288,14 @@ function toPage(dir) {
     displayProducts();
 }
 
+function parseScore(scoreText) {
+    var match = scoreText.match(/(\d+\.?\d*)\/10/);
+    if (!match) {
+        return -1;
+    }
+    return parseFloat(match[1]);
+}
+
 function sortProducts() {
     //console.log("Sorting products...");
     var productList = document.getElementById('productList');
@@ -264,8 +308,8 @@ function sortProducts() {
         if (sortBy === 'score') {
             var scoreTextA = a.querySelector('.score').textContent; // "评分:0/10"
             var scoreTextB = b.querySelector('.score').textContent; // "评分:0/10"
-            valueA = parseFloat(scoreTextA.match(/(\d+\.?\d*)\/10/)[1]);
-            valueB = parseFloat(scoreTextB.match(/(\d+\.?\d*)\/10/)[1]);
+            valueA = parseScore(scoreTextA);
+            valueB = parseScore(scoreTextB);
             //console.log(`Comparing scores: ${valueA} vs ${valueB}`);
             return valueB - valueA;
         } else if (sortBy === 'date') {
@@ -274,7 +318,7 @@ function sortProducts() {
             valueA = new Date(dateTextA.replace('首次游玩日期:', '').replace(/\./g, '-'));
             valueB = new Date(dateTextB.replace('首次游玩日期:', '').replace(/\./g, '-'));
             //console.log(`Comparing dates: ${valueA} vs ${valueB}`);
-            return valueA - valueB;
+            return valueB - valueA;
         }
 
         return 0; // Fallback in case of unexpected sortBy value
