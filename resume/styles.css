@@ -30,7 +30,6 @@ display: flex;
 
 nav ul li {
     padding: 22px 10px;
-    line-height: 1.0;
 }
 
 nav ul li a {
@@ -135,7 +134,7 @@ p, li {
     }
 
     header h1 {
-        font-size:large;
+        font-size:medium;
       }
     
       .menu-icon {
