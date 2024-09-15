@@ -16,8 +16,8 @@
         <div class="sort-controls">
             <label for="sortSelect">排序方式：</label>
             <select id="sortSelect">
-                <option value="score">按评分排序</option>
                 <option value="date">最近游玩</option>
+                <option value="score">按评分排序</option>
             </select>
         </div>
     </header>
@@ -401,8 +401,8 @@ window.onload = function() {
     // Initialize the product display
     document.getElementById('sortSelect').value = 'date'
     sortProducts(); 
-    document.getElementById('sortSelect').value = 'score'
-    sortProducts(); 
+    //document.getElementById('sortSelect').value = 'score'
+    //sortProducts(); 
 };
 
 document.getElementById("sortSelect").addEventListener("change", sortProducts);
