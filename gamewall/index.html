@@ -284,7 +284,7 @@
             <p id="modalDescription">这里是商品描述...</p>
         </div>
     </div>
-    <div class="pagination">
+    <div class="pagination" style="display:none;">
         <button class="page" onclick="changePage(-1)" id="prevPage">上一页</button>
         <span class="page-info" id="pageInfo">Page 1 of X</span>
         <button class="page" onclick="changePage(1)" id="nextPage">下一页</button>
@@ -313,7 +313,7 @@ window.onclick = function(event) {
 };
 
 let currentPage = 1;
-const itemsPerPage = 10;
+const itemsPerPage = 1000;
 let totalPages;
 
 function displayProducts() {
