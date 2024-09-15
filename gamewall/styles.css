@@ -22,7 +22,7 @@ html, body {
     width: 100%;
     min-height: 100%;
     padding: 20px;
-    padding-bottom: 72px;
+    padding-bottom: 0px;/*72px*/;
     background: white;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -69,7 +69,6 @@ header h1 {
 .product-list {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-around;
     gap: 2%;
     width: 100%;
 }
