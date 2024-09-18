@@ -203,7 +203,7 @@ header h1 {
     background-color: #fefefe;
     padding: 10px;
     border-radius: 5px;
-    width: 90%;
+    width: 60%;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -253,6 +253,10 @@ header h1 {
         width: 48%; /* 两个商品一行 */
     }
 
+    .modal-content {
+        width: 80%;
+    }
+
     .modal-content p {
         font-size: 13px;
     }
@@ -261,6 +265,10 @@ header h1 {
 @media (max-width: 480px) {
     .product-item {
         width: 100%; /* 一个商品一行 */
+    }
+
+    .modal-content {
+        width: 90%;
     }
     
     .modal-content p {
