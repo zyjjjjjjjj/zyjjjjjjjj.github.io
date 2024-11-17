@@ -525,16 +525,19 @@ function showDetails(productItem) {
     document.getElementById('modalSubTitle').textContent = info.querySelector('.subTitle').textContent;
     document.getElementById('modalDescription').innerHTML = info.querySelector('.description').innerHTML;
     document.getElementById('productModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // 禁用页面滚动
 }
 
 document.querySelector('.close-button').onclick = function() {
     document.getElementById('productModal').style.display = 'none';  // 隐藏模态窗口
+    document.body.style.overflow = 'auto'; // 恢复页面滚动
 };
 
 window.onclick = function(event) {
     var modal = document.getElementById('productModal');
     if (event.target == modal) {
         modal.style.display = 'none';  // 点击窗口外部也可关闭模态窗口
+        document.body.style.overflow = 'auto'; // 恢复页面滚动
     }
 };
 
