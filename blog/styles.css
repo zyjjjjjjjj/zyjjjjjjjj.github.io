@@ -45,7 +45,7 @@ text-decoration: none;
 }
 
 
-nav ul li:hover a {
+nav ul li a:hover{
 color: #ffffff;
 text-shadow: #e4000f 1px 1px 1px;
 }
