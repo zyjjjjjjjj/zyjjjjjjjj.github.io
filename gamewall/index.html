@@ -24,6 +24,30 @@
     <div class="product-list" id="productList">
         <!-- Add more -->
         <div class="product-item" onclick="showDetails(this)">
+            <img src="res/final-fantasy-vii-remake---button-fin-1586205679705.webp" alt="photo">
+            <div class="product-info">
+                <h2 class="title">Final Fantasy VII</h2>
+                <h3 class="subTitle">Remake</h3>
+                <p class="score">评分:--/10</p>
+                <p class="date">首次游玩日期:2024.12</p>
+                <p class="description" style="display:none;"> 
+                    比前作简单。
+                </p>
+            </div>
+        </div>
+        <div class="product-item" onclick="showDetails(this)">
+            <img src="res/plat8-1724862910871.webp" alt="photo">
+            <div class="product-info">
+                <h2 class="title">Platform 8</h2>
+                <h3 class="subTitle"></h3>
+                <p class="score">评分:7.5/10</p>
+                <p class="date">首次游玩日期:2024.12</p>
+                <p class="description" style="display:none;"> 
+                    比前作简单。
+                </p>
+            </div>
+        </div>
+        <div class="product-item" onclick="showDetails(this)">
             <img src="res/death-stranding-dc-button-1641336982378.webp" alt="photo">
             <div class="product-info">
                 <h2 class="title">Death Stranding:</h2>
@@ -525,16 +549,12 @@ function showDetails(productItem) {
     document.getElementById('modalSubTitle').textContent = info.querySelector('.subTitle').textContent;
     document.getElementById('modalDescription').innerHTML = info.querySelector('.description').innerHTML;
     document.getElementById('productModal').style.display = 'flex';
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth; // 计算滚动条宽度
-    document.body.style.overflow = 'hidden'; // 禁用滚动
-    document.body.style.marginRight = `${scrollbarWidth}px`; // 添加占位
-
+    document.body.style.overflow = 'hidden'; // 禁用页面滚动
 }
 
 document.querySelector('.close-button').onclick = function() {
     document.getElementById('productModal').style.display = 'none';  // 隐藏模态窗口
     document.body.style.overflow = 'auto'; // 恢复页面滚动
-    document.body.style.marginRight = ``; // 添加占位
 };
 
 window.onclick = function(event) {
@@ -542,7 +562,6 @@ window.onclick = function(event) {
     if (event.target == modal) {
         modal.style.display = 'none';  // 点击窗口外部也可关闭模态窗口
         document.body.style.overflow = 'auto'; // 恢复页面滚动
-        document.body.style.marginRight = ``; // 添加占位
     }
 };
 
