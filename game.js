@@ -3,6 +3,8 @@ const ctx = canvas.getContext('2d');
 
 const debugOutput = document.getElementById("debugOutput");
 
+console.log("loading images");
+
 const article1Img = new Image();
 article1Img.src = 'project/posts/OptiX based path tracing renderer/pathTracing.jpeg';
 const link1 = "project/posts/OptiX based path tracing renderer/pathTracing.html";
@@ -72,6 +74,8 @@ var byeAudio = new Audio('res/bye.mp3');
 var playAudio = false;
 
 var pipeLink;
+
+console.log("images loaded");
 
 // Game variables
 const tileSize = 32; // Size of each tile
