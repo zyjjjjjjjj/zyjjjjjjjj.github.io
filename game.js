@@ -300,7 +300,7 @@ function handleInput() {
             if(mario.dx > 0)
                 mario.dx = 0;
         }
-        viewport_speed = mario.dx;
+        //viewport_speed = mario.dx;
         frame = 0;
         if(mario.direction === 'left')
             marioImg = marioLeftImg;
@@ -585,9 +585,13 @@ function draw() {
     {
         viewport_speed = mario.dx;
     }
-    if(mario.dx > 0 && mario.x > viewport + 400)
+    else if(mario.dx > 0 && mario.x > viewport + 400)
     {
         viewport_speed = mario.dx;
+    }
+    else
+    {
+        viewport_speed = 0;
     }
 
     if(mario.x < 0)mario.x = 0;
