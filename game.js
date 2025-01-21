@@ -429,10 +429,10 @@ function draw() {
     */
 
     // Collision detection with map
-    let row_start = Math.max(0, Math.floor((next_y - 5 * tileSize) / 32));
-    let row_end = Math.min(map.length, Math.ceil((next_y + mario.height + 5 * tileSize) / 32));
-    col_start = Math.max(0, Math.floor((next_x - 5 * tileSize) / 32));
-    col_end = Math.min(map[0].length, Math.ceil((next_x + canvas.width + 5 * tileSize) / 32));
+    let row_start = Math.max(0, Math.floor((next_y - 1 * tileSize) / 32));
+    let row_end = Math.min(map.length, Math.ceil((next_y + mario.height + 3 * tileSize) / 32));
+    col_start = Math.max(0, Math.floor((next_x - 1 * tileSize) / 32));
+    col_end = Math.min(map[0].length, Math.ceil((next_x + canvas.width + 3 * tileSize) / 32));
     for (let row = row_start; row < row_end; row++) {
         for (let col = col_start; col < col_end; col++) {
             if (map[row][col] != 0) {
