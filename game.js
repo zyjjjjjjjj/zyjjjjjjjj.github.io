@@ -262,6 +262,8 @@ function handleInput() {
             mario.dx += 2 * mario.acceleration;
         else if(mario.dx < mario.maxSpeed)
             mario.dx += mario.acceleration;
+        else
+            mario.dx = mario.maxSpeed;
         mario.direction = 'right';
         frame = (frame + 1) % 60;
     }
@@ -280,6 +282,8 @@ function handleInput() {
             mario.dx -= 2 * mario.acceleration;
         else if(mario.dx > -mario.maxSpeed)
             mario.dx -= mario.acceleration;
+        else
+            mario.dx = -mario.maxSpeed;
         mario.direction = 'left';
         frame = (frame + 1) % 60;
     }
