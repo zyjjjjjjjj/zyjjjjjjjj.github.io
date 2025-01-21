@@ -102,6 +102,8 @@ let viewport_speed = 0;
 
 let angle = 0;
 
+let gravity = 0.15;
+
 let mario = {
     x: 530,
     y: canvas.height - tileSize * 5,
@@ -110,6 +112,9 @@ let mario = {
     dx: 0,
     dy: 0,
     speed: 2,
+    acceleration: 0.05,
+    maxSpeed: 2.5,
+    jumpspeed: -6.5,
     jumping: false,
     onPipe: false,
     onGround: false,
@@ -122,7 +127,7 @@ let mario = {
 // Event listeners
 window.addEventListener('keydown', handleKeyDown);
 window.addEventListener('keyup', handleKeyUp);
-
+/*
 document.addEventListener('keydown', function(event) {
     if (event.key === ' '||event.key === 'ArrowUp') { // 判断是否按下空格键
         event.preventDefault(); // 阻止默认行为
@@ -131,7 +136,7 @@ document.addEventListener('keydown', function(event) {
         event.preventDefault(); // 阻止默认行为
     }
 });
-
+*/
 let pressDown = false;
 let pressRight = false;
 let pressLeft = false;
@@ -143,13 +148,15 @@ function handleKeyDown(e) {
     } else if (e.key === 'ArrowLeft') {
         pressLeft = true;
     } else if (e.key === ' '||e.key === 'ArrowUp') { // Space key for jumping
-        pressUp = true;
-        if (mario.onGround) {
-            mario.dy = -9;
+        e.preventDefault(); 
+        if (!pressUp && mario.onGround) {
+            mario.dy = mario.jumpspeed;
             mario.jumping = true;
             mario.onGround = false;
         }
+        pressUp = true;
     }else if (e.key === 'ArrowDown') {
+        e.preventDefault(); 
         pressDown = true;
     }
 }
@@ -191,7 +198,7 @@ document.getElementById('up').addEventListener('touchstart', function() {
     yahahaAudio.load();
     pressUp = true;
     if (mario.onGround) {
-        mario.dy = -9;
+        mario.dy = mario.jumpspeed;
         mario.jumping = true;
         mario.onGround = false;
     }
@@ -250,7 +257,11 @@ function handleInput() {
             marioImg = marioRunRight3Img;
         //marioImg = marioRightImg;
         marioJumpImg = marioJumpRightImg;
-        mario.dx = mario.speed;
+        //mario.dx = mario.speed;
+        if(mario.dx < 0)
+            mario.dx += 2 * mario.acceleration;
+        else if(mario.dx < mario.maxSpeed)
+            mario.dx += mario.acceleration;
         mario.direction = 'right';
         frame = (frame + 1) % 60;
     }
@@ -264,13 +275,28 @@ function handleInput() {
             marioImg = marioRunLeft3Img;
        //marioImg = marioLeftImg;
         marioJumpImg = marioJumpLeftImg;
-        mario.dx = -mario.speed;
+        //mario.dx = -mario.speed;
+        if(mario.dx > 0)
+            mario.dx -= 2 * mario.acceleration;
+        else if(mario.dx > -mario.maxSpeed)
+            mario.dx -= mario.acceleration;
         mario.direction = 'left';
         frame = (frame + 1) % 60;
     }
     else{
-        mario.dx = 0;
-        viewport_speed = 0;
+        if(mario.dx > 0)
+        {
+            mario.dx -= mario.acceleration;
+            if(mario.dx < 0)
+                mario.dx = 0;
+        }
+        else if(mario.dx < 0)
+        {
+            mario.dx += mario.acceleration;
+            if(mario.dx > 0)
+                mario.dx = 0;
+        }
+        viewport_speed = mario.dx;
         frame = 0;
         if(mario.direction === 'left')
             marioImg = marioLeftImg;
@@ -388,6 +414,9 @@ function draw() {
     mario.underBrick = false
 
     // Gravity
+    mario.dy += gravity; 
+    mario.onGround = false;
+    /*
     if (next_y + mario.height < canvas.height) {
         mario.dy += 0.3 ; // Gravity
         mario.onGround = false;
@@ -397,6 +426,7 @@ function draw() {
         mario.jumping = false;
         next_y = canvas.height - mario.height;
     }
+    */
 
     // Collision detection with map
     let row_start = Math.max(0, Math.floor((next_y - 5 * tileSize) / 32));
@@ -549,11 +579,11 @@ function draw() {
 
     if(mario.dx < 0 && mario.x < viewport + 400)
     {
-        viewport_speed = -mario.speed;
+        viewport_speed = mario.dx;
     }
     if(mario.dx > 0 && mario.x > viewport + 400)
     {
-        viewport_speed = mario.speed;
+        viewport_speed = mario.dx;
     }
 
     if(mario.x < 0)mario.x = 0;
