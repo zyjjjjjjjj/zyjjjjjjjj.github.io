@@ -24,7 +24,7 @@ let textIndex = 0;
 let charIndex = 0;
 
 // 设置初始文本为空字符串
-typingTextElement.textContent = "";
+//typingTextElement.textContent = "";
 
 // 定义打字效果函数
 function typeEffect() {
@@ -52,7 +52,7 @@ function eraseEffect() {
 }
 
 // 页面加载时开始打字效果
-let typingInterval = setInterval(typeEffect, 100);
+//let typingInterval = setInterval(typeEffect, 100);
 
 /*
 $(document).ready(function () {
