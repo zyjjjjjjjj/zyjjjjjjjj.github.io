@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Title</title>
+  <link rel="stylesheet" href="../template.css">
+</head>
+<body>
+  <header>
+    <a href="../../project.html" class="back">Back</a>
+    <nav>
+      <ul id="nav-list">
+        <li><a href="../../../index.html">Home</a></li>
+        <li><a href="../../project.html">Project</a></li>
+        <li><a href="../../../blog/blog.html">Blog</a></li>
+        <li><a href="../../../gamewall/index.html">Game Wall</a></li>
+        <li><a href="../../../resume/resume.html">About Me</a></li>
+        <li><a href="../../../contact/contact.html">Contact Me</a></li>
+      </ul>
+      <div class="menu-icon" id="menu-icon">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="header-image">
+      <img src="OpenGL Practice.png" alt="Project Header Image">
+    </section>
+
+    <section class="project-info">
+      <h1>OpenGL Practice</h1>
+      <p><strong>Date:</strong> May, 2024</p>
+    </section>
+
+    <section class="project-description">
+      <h1>Project Description</h1>
+      <h3>动画</h3>
+      <img src="res/animation.gif" alt="Animation Example">
+      <h3>光照</h3>
+      <img src="res/light.gif" alt="Lighting Example">
+      <h3>相机插值</h3>
+      <img src="res/camera.gif" alt="Camera Interpolation Example">
+      <h4>粒子系统</h4>
+      <img src="res/particle.gif" alt="Particle System Example">
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Yanju Zhou. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuIcon = document.getElementById('menu-icon');
+      const navList = document.getElementById('nav-list');
+      menuIcon.addEventListener('click', function () {
+      navList.classList.toggle('show');
+      });
+    });
+  </script>
+</body>
+</html>

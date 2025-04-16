@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Title</title>
+  <link rel="stylesheet" href="../template.css">
+</head>
+<body>
+  <header>
+    <a href="../../project.html" class="back">Back</a>
+    <nav>
+      <ul id="nav-list">
+        <li><a href="../../../index.html">Home</a></li>
+        <li><a href="../../project.html">Project</a></li>
+        <li><a href="../../../blog/blog.html">Blog</a></li>
+        <li><a href="../../../gamewall/index.html">Game Wall</a></li>
+        <li><a href="../../../resume/resume.html">About Me</a></li>
+        <li><a href="../../../contact/contact.html">Contact Me</a></li>
+      </ul>
+      <div class="menu-icon" id="menu-icon">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="header-image">
+      <img src="A Simple Compiler.png" alt="Project Header Image">
+    </section>
+
+    <section class="project-info">
+      <h1>A Simple Compiler</h1>
+      <p><strong>Date:</strong> December, 2024</p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/zyjjjjjjjj/compiler_PKU_course" target="_blank">Project Repository</a></p>
+    </section>
+
+    <section class="project-description">
+      <h1>Project Description</h1>
+      <p>北京大学编译原理课程项目，参照文档<a href="https://pku-minic.github.io/online-doc/#/">https://pku-minic.github.io/online-doc/#/</a>完成</p>
+      <h2>一、编译器概述</h2>
+
+<h3>1.1 基本功能</h3>
+
+<p>本编译器基本具备如下功能：</p>
+<ol>
+<li>将SysY语言代码转换至KoopaIR中间表示</li>
+<li>将SysY语言代码编译至riscv</li>
+</ol>
+
+<h2>二、编译器设计</h2>
+
+<h3>2.1 主要模块组成</h3>
+
+<p>主要由前后端两大部分组成，前端部分代码在ast.cpp中，后端部分代码在visit.cpp中，还有部分辅助函数在utils.cpp中</p>
+
+<h3>2.2 主要数据结构</h3>
+<p>本编译器最核心的数据结构是AST抽象语法树，所有语法单元的AST结构都继承自基类BaseAST</p>
+
+<pre><code>class BaseAST {
+ public:
+  virtual ~BaseAST() = default;
+  
+  virtual void Dump() const = 0;
+  virtual void *toKoopaIR() const { return nullptr; };
+  virtual void *toKoopaIR(std::vector&lt;const void *&gt; &amp;stmts) const { return nullptr; };
+  virtual void *toKoopaIR(std::vector&lt;const void *&gt; &amp;stmts, koopa_raw_type_t type) const { return nullptr; };
+  virtual void *toKoopaIR(koopa_raw_type_t type) const { return nullptr; };
+  virtual void *toKoopaIR(int i) const { return nullptr; };
+  virtual void *toKoopaIR(std::vector&lt;const void *&gt; &amp;functions, std::vector&lt;const void *&gt; &amp;values) const { return nullptr; };
+  virtual void *toKoopaIR(koopa_raw_type_t type, std::vector&lt;const void *&gt; &amp;values) const { return nullptr; };
+  virtual void *toKoopaIR(std::vector&lt;const void *&gt; &amp;init_val_vec, std::vector&lt;int&gt; dim_size) const { return nullptr; };
+  virtual int calculate() const { return 0; };
+  virtual void *getKoopaIR() const { return nullptr; };
+};</code></pre>
+
+<p>主要用于存储语法单元的各种信息，包括type，运算符，次级AST等，具体实现可见ast.h</p>
+
+<p>在<code>if...else...</code>语句方面，由于涉及到二义性问题，所以本编译器采用拆分的方法，将"if..."分离出来</p>
+
+<pre><code>If
+  : IF '(' Exp ')' Stmt {
+    auto ast = new IfAST();
+    ast-&gt;exp = unique_ptr&lt;BaseAST&gt;($3);
+    ast-&gt;stmt = unique_ptr&lt;BaseAST&gt;($5);
+    $$ = ast;
+  }
+  ;</code></pre>
+
+<h3>2.3 主要设计考虑及算法选择</h3>
+
+<h4>2.3.1 符号表的设计考虑</h4>
+<p>设计了结构体SymbolList管理符号表</p>
+<pre><code>class SymbolList {
+private:
+  std::vector&lt;std::map&lt;std::string, Value&gt;&gt; symbol_list_array;
+
+public:
+  ~SymbolList() = default;
+  void addSymbol(std::string symbol, Value value);
+  Value getSymbol(std::string symbol);
+  void newScope();
+  void deleteScope();
+  void Dump() const;
+};</code></pre>
+<p>用vector存储不同作用域，每个作用域是一个map，存储ident到Value结构的映射</p>
+
+<h5>Value结构体</h5>
+<pre><code>enum ValueType { Const, Var, Func, Array, Pointer};
+struct Value {
+  ValueType type;
+  union SymbolListValue {
+    int const_value;
+    koopa_raw_value_t var_value;
+    koopa_raw_function_t func_value;
+    koopa_raw_value_t array_value;
+    koopa_raw_value_t pointer_value;
+  } data;
+  Value() = default;
+  Value(ValueType type, int value);
+  Value(ValueType type, koopa_raw_value_t value);
+  Value(ValueType type, koopa_raw_function_t value);
+};</code></pre>
+<p>支持Const, Var, Func, Array, Pointer物种类型，union data中存储实际数据</p>
+
+<h4>2.3.2 寄存器分配策略</h4>
+<p>将所有变量都存在栈上，维护addr_map记录栈中偏移</p>
+<pre><code>std::map&lt;koopa_raw_value_t, int&gt; addr_map;</code></pre>
+
+    </section>
+
+    
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Yanju Zhou. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuIcon = document.getElementById('menu-icon');
+      const navList = document.getElementById('nav-list');
+      menuIcon.addEventListener('click', function () {
+      navList.classList.toggle('show');
+      });
+    });
+  </script>
+</body>
+</html>

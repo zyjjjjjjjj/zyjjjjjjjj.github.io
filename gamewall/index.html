@@ -24,13 +24,24 @@
     <div class="product-list" id="productList">
         <!-- Add more -->
         <div class="product-item" onclick="showDetails(this)">
+            <img src="res/splitfiction-1734060109196.webp" alt="photo">
+            <div class="product-info">
+                <h2 class="title">Split Fiction</h2>
+                <h3 class="subTitle"></h3>
+                <p class="score">评分:--/10</p>
+                <p class="date">首次游玩日期:2025.3</p>
+                <p class="description" style="display:none;">
+                </p>
+            </div>
+        </div>
+        <div class="product-item" onclick="showDetails(this)">
             <img src="res/resident-evil-4-remake_ez6n.600.webp" alt="photo">
             <div class="product-info">
                 <h2 class="title">Resident Evil 4</h2>
                 <h3 class="subTitle">Remake</h3>
-                <p class="score">评分:--/10</p>
+                <p class="score">评分:8.5/10</p>
                 <p class="date">首次游玩日期:2025.1</p>
-                <p class="description" style="display:none;"> 
+                <p class="description" style="display:none;"> 很浓的老游戏风格，跟FF7莫名相似，难度高，初见有信息差基本过不了，逼着玩家多次尝试背板子，我不太喜欢这种风格。
                 </p>
             </div>
         </div>
@@ -527,9 +538,11 @@
             <div class="product-info">
                 <h2 class="title">Super Mario Odyssey</h2>
                 <h3 class="subTitle"></h3>
-                <p class="score">评分:9/10</p>
+                <p class="score">评分:9.5/10</p>
                 <p class="date">首次游玩日期:2020.04</p>
-                <p class="description" style="display:none;">好玩，人生第一个主机3A大作</p>
+                <p class="description" style="display:none;">好玩，人生第一个主机3A大作
+                <br> 2024年二审：又重新打了遍一周目，依旧是最好的平台跳跃箱体探索游戏。
+                </p>
             </div>
         </div>
         <div class="product-item" onclick="showDetails(this)">
@@ -588,7 +601,7 @@ function showDetails(productItem) {
     document.getElementById('modalSubTitle').textContent = info.querySelector('.subTitle').textContent;
     document.getElementById('modalDescription').innerHTML = info.querySelector('.description').innerHTML;
     document.getElementById('productModal').style.display = 'flex';
-    document.body.style.overflow = 'hidden'; // 禁用页面滚动
+    //document.body.style.overflow = 'hidden'; // 禁用页面滚动
 }
 
 document.querySelector('.close-button').onclick = function() {
