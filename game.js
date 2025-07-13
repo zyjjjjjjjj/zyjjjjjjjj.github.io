@@ -354,7 +354,7 @@ function draw() {
 
             if (map[row][col] === 3) {
                 ctx.fillStyle = "rgb(96, 48, 0)";
-                ctx.fillRect(col * tileSize - viewport, row * tileSize - 0.5*tileSize, tileSize, 1.5*tileSize);
+                ctx.fillRect(col * tileSize - viewport, row * tileSize - 0.5*tileSize, tileSize*1.1, 1.5*tileSize);
             }
 
             if (map[row][col] === 1) {
