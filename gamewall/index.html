@@ -23,6 +23,7 @@
     </header>
     <div class="product-list" id="productList">
         <!-- Add more -->
+        <!--
         <div class="product-item" onclick="showDetails(this)">
             <img src="res/splitfiction-1734060109196.webp" alt="photo">
             <div class="product-info">
@@ -579,6 +580,7 @@
                 <p class="description" style="display:none;">肝不动肝不动</p>
             </div>
         </div>
+        -->
     </div>
     <div class="modal" id="productModal">
         <div class="modal-content">
@@ -701,7 +703,33 @@ function sortProducts() {
     toPage(1);
 }
 
-window.onload = function() {
+async function loadGames() {
+    const response = await fetch('games.json');
+    const games = await response.json();
+    const productList = document.getElementById('productList');
+
+    games.forEach(game => {
+        const productItem = document.createElement('div');
+        productItem.className = 'product-item';
+        productItem.onclick = () => showDetails(productItem);
+
+        productItem.innerHTML = `
+            <img src="${game.image}" alt="photo">
+            <div class="product-info">
+                <h2 class="title">${game.title}</h2>
+                <h3 class="subTitle">${game.subTitle}</h3>
+                <p class="score">评分:${game.score}</p>
+                <p class="date">首次游玩日期:${game.date}</p>
+                <p class="description" style="display:none;">${game.description}</p>
+            </div>
+        `;
+
+        productList.appendChild(productItem);
+    });
+}
+
+window.onload = async function() {
+    await loadGames();
     const productList = document.getElementsByClassName('product-item');
     totalPages = Math.ceil(productList.length / itemsPerPage);
     document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
