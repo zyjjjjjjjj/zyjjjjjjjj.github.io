@@ -110,10 +110,15 @@ th, td {
     padding: 8px;
     text-align: left;
     border-bottom: 1px solid #ddd;
+    border-right: 1px solid #ddd;
 }
 
 th {
     background-color: #f8f8f8;
+}
+
+td {
+  justify-content: space-between;
 }
 
 /* List styling */
