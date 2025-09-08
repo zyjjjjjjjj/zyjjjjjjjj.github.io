@@ -1,19 +1,43 @@
 [
     {
+        "title": "Story of Seasons:",
+        "subTitle": "Brand Bazaar",
+        "score": "--/10",
+        "date": "2025.08",
+        "image": "res/nintendoswitch-story-of-seasons-grand-bazaar-keyart-square-1743099204130.webp",
+        "description": "tbd"
+    },
+    {
+        "title": "Metroid",
+        "subTitle": "Dread",
+        "score": "9/10",
+        "date": "2025.08",
+        "image": "res/metroid-dread-button-1623828978724.webp",
+        "description": "tbd"
+    },
+    {
+        "title": "Hollow Knight",
+        "subTitle": "",
+        "score": "8.5/10",
+        "date": "2025.08",
+        "image": "res/hollowknight-1638908888257.webp",
+        "description": "tbd"
+    },
+    {
+        "title": "Luigi's Mansion 2",
+        "subTitle": "HD",
+        "score": "8.5/10",
+        "date": "2025.08",
+        "image": "res/luigis2-1717542849783.webp",
+        "description": "tbd"
+    },
+    {
         "title": "Donkey Kong",
         "subTitle": "Bananza",
         "score": "9/10",
         "date": "2025.7",
         "image": "res/ns2-1x1-donkeykongbananza-keyart-1750260823194.webp",
         "description": "关卡设计感觉略逊于奥德赛，没有那么多天马行空的的创意，探索的惊喜感不足。<br>所有的香蕉都是被放在地图上的，提前很久就能注意到，没有奥德赛那种突然从异次元蹦出来一个月亮炸你一下的感觉。神庙也把香蕉数量明确标出来了，隐藏香蕉不再是真正意义上的隐藏了。利好收集党但是削弱了自己发现的快感。<br>五种变身跟平时解密的联系也比较弱，基本用不到。只有最终试炼算是结合的比较好，前面都浅尝辄止。<br>结尾的编排我不太喜欢，对于没玩过前作的新玩家来说，有点机械降神的感觉。而且本作的音乐作为一大优势，结局并没有很好的利用音乐烘托氛围，让人感觉戛然而止。没有奥德赛都市国和月球结局处那样把关卡boss战和音乐很好地结合在一起。最好听的主题曲只在报幕的时候完整放了一遍。最失望的是二周目说要举办音乐会，要寻找灵感。本来以为终于要迎来顶级演出了，结果废半天劲打完就只是又重新报了遍幕，歌也还是之前的歌。那搁这找什么灵感呢？？完全不理解为什么这么设计。<br>总体来说还是很好的游戏，但因为对他的期待是奥德赛级别的，所以略有失望。如果结尾做好点把情绪烘托起来还是有希望够一够9.5的。"
-    },
-    {
-        "title": "Luigi's Mansion 2",
-        "subTitle": "HD",
-        "score": "--/10",
-        "date": "2025.8",
-        "image": "res/luigis2-1717542849783.webp",
-        "description": ""
     },
     {
         "title": "Matio Kart",
@@ -150,14 +174,6 @@
         "date": "2024.07",
         "image": "res/chained-together-button-1719425449088.webp",
         "description": "有朋友一块玩的话还挺有意思。"
-    },
-    {
-        "title": "Metroid",
-        "subTitle": "Dread",
-        "score": "--/10",
-        "date": "2024.06",
-        "image": "res/metroid-dread-button-1623828978724.webp",
-        "description": "弃了"
     },
     {
         "title": "Animal Well",
