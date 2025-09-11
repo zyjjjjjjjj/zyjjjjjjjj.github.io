@@ -102,7 +102,7 @@ let viewport_speed = 0;
 
 let angle = 0;
 
-let gravity = 0.15;
+let gravity = 1300;
 
 let mario = {
     x: 530,
@@ -111,10 +111,9 @@ let mario = {
     height: 64 ,
     dx: 0,
     dy: 0,
-    speed: 2,
-    acceleration: 0.05,
-    maxSpeed: 2.5,
-    jumpspeed: -6.5,
+    acceleration: 350,
+    maxSpeed: 250,
+    jumpspeed: -550,
     jumping: false,
     onPipe: false,
     onGround: false,
@@ -217,7 +216,7 @@ document.getElementById('down').addEventListener('touchend', function() {
 });
 
 let delta_frame = 1;
-function handleInput() {
+function handleInput(deltaTime) {
     if(pressDown)
     {
         if(mario.height === 64&&!mario.onPipe){
@@ -259,13 +258,14 @@ function handleInput() {
         marioJumpImg = marioJumpRightImg;
         //mario.dx = mario.speed;
         if(mario.dx < 0)
-            mario.dx += 2 * mario.acceleration;
-        else if(mario.dx < mario.maxSpeed)
-            mario.dx += mario.acceleration;
+            mario.dx += 2 * mario.acceleration * deltaTime;
         else
+           mario.dx += mario.acceleration * deltaTime;
+
+        if(mario.dx > mario.maxSpeed)
             mario.dx = mario.maxSpeed;
         mario.direction = 'right';
-        frame = (frame + 1) % 60;
+        frame = (frame + deltaTime * 60) % 60;
     }
     else if(pressLeft&&!pressRight)
     {
@@ -279,24 +279,25 @@ function handleInput() {
         marioJumpImg = marioJumpLeftImg;
         //mario.dx = -mario.speed;
         if(mario.dx > 0)
-            mario.dx -= 2 * mario.acceleration;
-        else if(mario.dx > -mario.maxSpeed)
-            mario.dx -= mario.acceleration;
+            mario.dx -= 2 * mario.acceleration * deltaTime;
         else
+            mario.dx -= mario.acceleration * deltaTime;
+
+        if(mario.dx < -mario.maxSpeed)
             mario.dx = -mario.maxSpeed;
         mario.direction = 'left';
-        frame = (frame + 1) % 60;
+        frame = (frame + deltaTime * 60) % 60;
     }
     else{
         if(mario.dx > 0)
         {
-            mario.dx -= mario.acceleration;
+            mario.dx -= mario.acceleration * deltaTime;
             if(mario.dx < 0)
                 mario.dx = 0;
         }
         else if(mario.dx < 0)
         {
-            mario.dx += mario.acceleration;
+            mario.dx += mario.acceleration * deltaTime;
             if(mario.dx > 0)
                 mario.dx = 0;
         }
@@ -308,11 +309,22 @@ function handleInput() {
             marioImg = marioRightImg;
     }
 }
-function draw() {
+
+let lastTime = 0;
+let deltaTime = 0;
+
+function draw(currentTime) {
+
+    if (!lastTime) 
+        lastTime = currentTime;
+    deltaTime = (currentTime - lastTime) / 1000; // 转换为秒
+    lastTime = currentTime;
+    
     // Clear canvas
     ctx.fillStyle = 'rgb(86, 121, 186)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    angle += Math.PI / 180 * 0.3; // 每帧旋转6度
+    angle += Math.PI / 180 * 90 * deltaTime; 
+    
 
     // Draw map
     let col_start = Math.max(0, Math.floor((viewport - 16 * tileSize) / 32));
@@ -398,7 +410,7 @@ function draw() {
         }
     }
 
-    handleInput();
+    handleInput(deltaTime);
 
 
     // Draw Mario
@@ -410,15 +422,15 @@ function draw() {
     // Update Mario's position
     //mario.x += mario.dx;
     //mario.y += mario.dy;
-    let next_x = mario.x + mario.dx;
-    let next_y = mario.y + mario.dy;
+    let next_x = mario.x + mario.dx * deltaTime;
+    let next_y = mario.y + mario.dy * deltaTime;
 
     mario.onPipe = false;
     mario.getOut = mario.underBrick;
     mario.underBrick = false
 
     // Gravity
-    mario.dy += gravity; 
+    mario.dy += gravity * deltaTime; 
     mario.onGround = false;
     /*
     if (next_y + mario.height < canvas.height) {
@@ -596,11 +608,11 @@ function draw() {
 
     if(mario.x < 0)mario.x = 0;
     if(mario.y + mario.height > canvas.height - 64)mario.y = canvas.height - 64 - mario.height;
-    viewport += viewport_speed;
+    viewport += viewport_speed * deltaTime;
     if(viewport < 0)viewport = 0;
     //debugOutput.innerHTML = mario.dy;
 
     requestAnimationFrame(draw);
 }
 
-draw();
+requestAnimationFrame(draw);
