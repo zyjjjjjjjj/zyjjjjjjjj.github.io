@@ -1,11 +1,27 @@
 [
     {
+        "title": "Fire Emblem:",
+        "subTitle": "Three Houses",
+        "score": "--/10",
+        "date": "2025.09",
+        "image": "res/feth.webp",
+        "description": ""
+    },
+    {
+        "title": "Öoo",
+        "subTitle": "",
+        "score": "9/10",
+        "date": "2025.09",
+        "image": "res/ooo.webp",
+        "description": "一款围绕知识锁设计的游戏，很有意思。机制看着简单玩之前不信自己会被锁住，结果发现没有关卡的一步步引导还真想不到。<br>另一大优点是流程只有2个小时一晚上就能打完，推荐所有人试一试。"
+    },
+    {
         "title": "Story of Seasons:",
         "subTitle": "Brand Bazaar",
-        "score": "--/10",
+        "score": "8.5/10",
         "date": "2025.08",
         "image": "res/nintendoswitch-story-of-seasons-grand-bazaar-keyart-square-1743099204130.webp",
-        "description": "tbd"
+        "description": "好玩归好玩但是太肝太累，拿起来就放不下，放下了就懒得再拿起来。种田游戏真要休闲还得是像动森一样跟现实时间同步，不然无时无刻都感觉被时间追着跑，手忙脚乱。"
     },
     {
         "title": "Metroid",
@@ -13,7 +29,7 @@
         "score": "9/10",
         "date": "2025.08",
         "image": "res/metroid-dread-button-1623828978724.webp",
-        "description": "tbd"
+        "description": "一气呵成，酣畅淋漓，和空洞骑士比起来简直就是爽游。动作手感和关卡设计都顶级。每当感觉迷路的时候，关卡设计总能把你引导回正确的方向，事实证明银河城也可以不迷路。"
     },
     {
         "title": "Hollow Knight",
@@ -21,7 +37,7 @@
         "score": "8.5/10",
         "date": "2025.08",
         "image": "res/hollowknight-1638908888257.webp",
-        "description": "tbd"
+        "description": "跳跳乐和动作手感做的挺好，但是大量时间浪费在跑图上，引导太差总是迷路不知道该去哪。"
     },
     {
         "title": "Luigi's Mansion 2",
@@ -29,7 +45,7 @@
         "score": "8.5/10",
         "date": "2025.08",
         "image": "res/luigis2-1717542849783.webp",
-        "description": "tbd"
+        "description": "经典纯粹的任式箱庭探索，小巧精致，不过也因为没什么别的要素中后期有些乏味。"
     },
     {
         "title": "Donkey Kong",

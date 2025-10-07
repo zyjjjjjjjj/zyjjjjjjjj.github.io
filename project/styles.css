@@ -80,9 +80,12 @@ background-color: #fffcfc;
 }
 
 .project img {
+aspect-ratio: 16 / 9;   /* 固定16:9比例 */
+object-fit: contain;   
 width: 100%; /* Makes image responsive */
 height: auto;
 box-shadow: 0 2px 15px rgba(115, 115, 115, 0.2);
+background-color: rgb(0, 0, 0);
 }
 
 .project a {
