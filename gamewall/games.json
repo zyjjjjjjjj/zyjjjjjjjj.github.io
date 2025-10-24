@@ -1,11 +1,27 @@
 [
     {
+        "title": "Metroid Prime",
+        "subTitle": "Remastered",
+        "score": "--/10",
+        "date": "2025.10",
+        "image": "res/mpr.webp",
+        "description": ""
+    },
+    {
+        "title": "Yakuza 0:",
+        "subTitle": "Director's Cut",
+        "score": "--/10",
+        "date": "2025.10",
+        "image": "res/yakuza0.webp",
+        "description": ""
+    },
+    {
         "title": "Fire Emblem:",
         "subTitle": "Three Houses",
-        "score": "--/10",
+        "score": "8/10",
         "date": "2025.09",
         "image": "res/feth.webp",
-        "description": ""
+        "description": "略部分比较无聊，普通经典难度中后期基本一路平推就行了。rpg要素也没什么意思，剧情也一般，只是想救一下皇女结果就莫名其妙进了红花线被迫到处开战。<br>感觉不如圣兽之王。"
     },
     {
         "title": "Öoo",
@@ -106,7 +122,7 @@
     {
         "title": "Resident Evil 4",
         "subTitle": "Remake",
-        "score": "8.5/10",
+        "score": "8/10",
         "date": "2025.1",
         "image": "res/resident-evil-4-remake_ez6n.600.webp",
         "description": "很浓的老游戏风格，跟FF7莫名相似，难度高，初见有信息差基本过不了，逼着玩家多次尝试背板子，我不太喜欢这种风格。"
@@ -144,7 +160,7 @@
         "description": ""
     },
     {
-        "title": "The Legend of Zelda",
+        "title": "The Legend of Zelda:",
         "subTitle": "Echoes of Wisdom",
         "score": "9/10",
         "date": "2024.09",
@@ -250,7 +266,7 @@
     {
         "title": "The Exit 8",
         "subTitle": "",
-        "score": "8/10",
+        "score": "8.5/10",
         "date": "2023.12",
         "image": "res/the-exit-8-button-replacement-1723472431252.webp",
         "description": "有点意思。"
@@ -320,8 +336,8 @@
         "description": "人多玩挺有意思，一顿乱按节目效果挺好，对系列新玩家不太友善。"
     },
     {
-        "title": "Link's Awakening",
-        "subTitle": "",
+        "title": "The Legend of Zelda:",
+        "subTitle": "Link's Awakening",
         "score": "8/10",
         "date": "2023.09",
         "image": "res/linkswakeningswitch-sq-1642004510655.webp",
