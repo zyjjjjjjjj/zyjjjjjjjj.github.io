@@ -582,7 +582,7 @@ function draw(currentTime) {
         }
     }
 
-    if(mario.getOut&&!mario.underBrick&&!pressDown)
+    if(!mario.underBrick&&!pressDown)
     {
         mario.getOut = true;
         if(mario.height === 32){
