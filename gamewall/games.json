@@ -1,11 +1,27 @@
 [
     {
+        "title": "Pokemon:",
+        "subTitle": "Fire Red",
+        "score": "8.5/10",
+        "date": "2025.12",
+        "image": "res/pfr.webp",
+        "description": "出乎意料的好玩"
+    },
+    {
+        "title": "Rhythm Tengoku",
+        "subTitle": "",
+        "score": "8/10",
+        "date": "2025.12",
+        "image": "res/rhythmtengoku.webp",
+        "description": "太难了"
+    },
+    {
         "title": "Metroid Prime",
         "subTitle": "Remastered",
-        "score": "--/10",
+        "score": "8.5/10",
         "date": "2025.10",
         "image": "res/mpr.webp",
-        "description": ""
+        "description": "前中期体验还挺沉浸的，但是放到现在玩也没有特别出彩，最后收集全文物才能打最终boss太恶心了。"
     },
     {
         "title": "Yakuza 0:",
