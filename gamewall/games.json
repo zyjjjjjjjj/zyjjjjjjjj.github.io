@@ -1,5 +1,69 @@
 [
     {
+        "title": "Elden Ring",
+        "subTitle": "",
+        "score": "--/10",
+        "date": "2026.08",
+        "image": "res/elden-ring-button-03-1623460560664.webp",
+        "description": "箱庭探索体验挺好的, 但是谁知道开局要去啜泣半岛发育, 开放世界做区域强度差异本质还是隐性强制玩家走线性流程, 那还不如干脆做成线性的."
+    },
+    {
+        "title": "Kingdom Come Delivery II",
+        "subTitle": "",
+        "score": "7.5/10",
+        "date": "2026.08",
+        "image": "res/05a84ce968125d79fa36484c5a756a1c8d9b05622aae21c1-1724283537412.webp",
+        "description": "垃圾游戏, 玩法系统根本就撑不住这么高自由度, 稍微玩玩就很多剧情bug. 不让随时保存但是可以随时保存并退出, 既要又要徒增麻烦. 对话时说错一句话莫名其妙就要开打, 然后死掉丢半个小时进度. 任务指引稀烂, 光说左边右边谁知道是站在哪个方向看的左右. 结合了大镖客和博德之门的缺点又没啥长处, 不推荐."
+    },
+    {
+        "title": "Big Walk",
+        "subTitle": "",
+        "score": "9/10",
+        "date": "2026.08",
+        "image": "res/nintendoswitch2-big-walk-keyart-square-1781028068104.webp",
+        "description": "很优秀的游戏, 同时兼具休闲和解密要素, 氛围感营造很强, 不过有些谜题稍微有点重复, 最后的关卡质量很高, 推荐4人以上游玩."
+    },
+    {
+        "title": "Pokemon",
+        "subTitle": "Scarlet",
+        "score": "7.5/10",
+        "date": "2026.07",
+        "image": "res/pokemon-scarlet-1659542292648.webp",
+        "description": "技术力确实垃圾, 剧情也低幼, 就靠宝可梦核心玩法撑着, 钛晶化机制还可以但只打单机用处也不太大."
+    },
+    {
+        "title": "Rhythm Heaven",
+        "subTitle": "Groove",
+        "score": "8.5/10",
+        "date": "2026.07",
+        "image": "res/nintendoswitch-1x1-rhythmheavengroove-keyart-1781027965601.webp",
+        "description": "意外地是个很好的聚会游戏"
+    },
+    {
+        "title": "Uncharted",
+        "subTitle": "Legacy of Thieves Collection",
+        "score": "8.5/10",
+        "date": "2026.06",
+        "image": "res/unchartedlegacy-1640037428439.webp",
+        "description": "本质跑酷游戏, 玩法上到后期容易腻, 剧情驱动力也不如tlou."
+    },
+    {
+        "title": "Yoshi and the Mysterious Book",
+        "subTitle": "",
+        "score": "--/10",
+        "date": "2026.05",
+        "image": "res/yoshi-1773163480781.webp",
+        "description": ""
+    },
+    {
+        "title": "Tomodachi Life",
+        "subTitle": "Living the Dream",
+        "score": "8.5/10",
+        "date": "2026.04",
+        "image": "res/nintendoswitch-1x1-tomodachilifelivingthedream-keyart-1769699097237.webp",
+        "description": "有点太考验玩家创造力和想象力了, 捏脸很麻烦, 所有话题还得自己想."
+    },
+    {
         "title": "Pokopia",
         "subTitle": "",
         "score": "9/10",
