@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dyadic Interactive Co-Speech Gesture Generation via Masked Generative Models</title>
+  <link rel="stylesheet" href="../template.css">
+
+  <style>
+    .demo-carousel { position: relative; margin: 1.5rem 0 2.5rem; padding: 0 3.25rem 2.5rem; }
+    .demo-viewport { overflow: hidden; border-radius: 12px; }
+    .demo-track { display: flex; transition: transform .45s ease; }
+    .demo-slide { flex: 0 0 100%; margin: 0; text-align: center; }
+    .demo-slide video { display: block; width: 100%; max-height: 70vh; background: #111; border-radius: 12px; }
+    .demo-slide figcaption { margin-top: .7rem; opacity: .72; font-size: .95rem; }
+    .demo-nav { position: absolute; top: 50%; transform: translateY(-70%); z-index: 2; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; cursor: pointer; font-size: 1.25rem; background: rgba(0,0,0,.72); color: white; }
+    .demo-prev { left: .2rem; } .demo-next { right: .2rem; }
+    .demo-dots { position: absolute; left: 0; right: 0; bottom: .5rem; display: flex; justify-content: center; gap: .55rem; }
+    .demo-dot { width: .65rem; height: .65rem; border: 0; padding: 0; border-radius: 50%; background: #aaa; cursor: pointer; }
+    .demo-dot.active { background: #222; transform: scale(1.2); }
+    @media (max-width: 640px) { .demo-carousel { padding-left: 2.5rem; padding-right: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../../project.html" class="back">Back</a>
+    <nav>
+      <ul id="nav-list">
+        <li><a href="../../../index.html">Home</a></li>
+        <li><a href="../../project.html">Project</a></li>
+        <!--
+        <li><a href="blog/blog.html">Blog</a></li>
+        -->
+        <li><a href="../../../gamewall/index.html">Game Wall</a></li>
+        <li><a href="../../../resume/resume.html">About Me</a></li>
+        <li><a href="../../../contact/contact.html">Contact Me</a></li>
+      </ul>
+      <div class="menu-icon" id="menu-icon">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="header-image">
+      <img src="main.png" alt="Generated dyadic co-speech gesture examples">
+    </section>
+
+    <section class="project-info">
+      <h1>Dyadic Interactive Co-Speech Gesture Generation via Masked Generative Models</h1>
+      <p><strong>Date:</strong> May 2026</p>
+      <p><strong>Type:</strong> Undergraduate Thesis, Computer Science</p>
+      <p><strong>Keywords:</strong> Gesture Generation · Dyadic Interaction · Masked Generative Models · Audio-Driven Motion · Autoregressive Generation</p>
+    </section>
+
+    <section class="project-description">
+      <h1>Project Overview</h1>
+      <p>Co-speech gestures are an essential part of face-to-face communication. This project studies <strong>audio-driven dyadic co-speech gesture generation</strong>: given the speech of two participants in a conversation, the goal is to generate natural, synchronized, and interactive full-body motion for both people.</p>
+      <p>Instead of following the diffusion-based approach commonly used in recent dyadic gesture generation, I transfer ideas from text-to-motion generation—<strong>discrete motion tokens and iterative masked generation</strong>—to the audio-driven two-person setting.</p>
+
+      <h2>Method</h2>
+        <img src="pipeline.png"
+            alt="Overview of the proposed model architecture"
+            style="width:100%; height:auto; margin: 1rem 0;">
+
+        <p>
+          The framework contains three main components. A <strong>2D VQ-VAE</strong>
+          encodes continuous full-body motion into discrete motion tokens. A pretrained
+          <strong>WavLM</strong> extracts speech representations from both participants,
+          which are aligned and fused as conditioning signals. A
+          <strong>Masked Transformer</strong> then models the joint token sequence of
+          both participants and progressively reconstructs masked motion tokens.
+          Audio conditions are injected through linear projection and
+          <strong>Adaptive Layer Normalization (AdaLN)</strong>.
+        </p>
+
+        <h3>Iterative Masked Inference</h3>
+
+        <img src="inference.png"
+            alt="Iterative masked inference process"
+            style="width:100%; height:auto; margin: 1rem 0;">
+
+        <p>
+          During inference, the model starts from masked motion tokens and progressively
+          predicts and refines them over multiple iterations. At each step, low-confidence
+          predictions can be masked again and regenerated, allowing the model to gradually
+          construct the final motion sequence.
+        </p>
+
+        <p>
+          For sequences longer than the 150-frame training window, I introduce a
+          <strong>sliding-window autoregressive inference</strong> strategy.
+          Overlapping windows and prefix conditioning carry motion context from one
+          window to the next, enabling coherent generation of arbitrarily long
+          conversations while reducing discontinuities at window boundaries.
+        </p>
+      <h2>Key Contributions</h2>
+      <ul>
+        <li>Adapted discrete motion representation and masked generative modeling to audio-driven dyadic co-speech gesture generation.</li>
+        <li>Designed a two-speaker audio-conditioning pipeline using WavLM and AdaLN, while jointly modeling both participants in a unified motion-token sequence.</li>
+        <li>Developed a sliding-window autoregressive inference scheme for stable long-sequence generation, together with Step Unroll training and Classifier-Free Guidance.</li>
+      </ul>
+
+      <h2>Video Results</h2>
+      <p>Example motion sequences generated by the proposed model.</p>
+
+      <div class="demo-carousel" aria-label="Generated motion demos">
+        <button class="demo-nav demo-prev" type="button" aria-label="Previous demo">&#10094;</button>
+        <div class="demo-viewport">
+          <div class="demo-track">
+            <figure class="demo-slide">
+              <video controls preload="metadata" playsinline>
+                <source src="1.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <figcaption>Demo 01</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <video controls preload="metadata" playsinline>
+                <source src="2.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <figcaption>Demo 02</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <video controls preload="metadata" playsinline>
+                <source src="3.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <figcaption>Demo 03</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <video controls preload="metadata" playsinline>
+                <source src="4.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <figcaption>Demo 04</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <video controls preload="metadata" playsinline>
+                <source src="5.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <figcaption>Demo 05</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <video controls preload="metadata" playsinline>
+                <source src="6.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <figcaption>Demo 06</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <video controls preload="metadata" playsinline>
+                <source src="7.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <figcaption>Demo 07</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <video controls preload="metadata" playsinline>
+                <source src="8.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <figcaption>Demo 08</figcaption>
+            </figure>
+          </div>
+        </div>
+        <button class="demo-nav demo-next" type="button" aria-label="Next demo">&#10095;</button>
+        <div class="demo-dots" aria-label="Choose demo"></div>
+      </div>
+
+      <h2>Limitations & Future Work</h2>
+      <p>Current automatic metrics do not fully capture interaction-specific qualities such as response timing, behavioral complementarity, and coordination between participants. Some generated clips also exhibit limited motion amplitude or weak interaction cues. Future work could explore interaction-aware evaluation metrics, richer semantic conditioning, and stronger physical or controllability constraints.</p>
+    </section>
+<!--
+    <section class="project-comment">
+      <div id="disqus_thread"></div>
+        <script>
+            /**
+            *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+            *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+            /*
+            var disqus_config = function () {
+            this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+            this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+            };
+            */
+            (function() { // DON'T EDIT BELOW THIS LINE
+            var d = document, s = d.createElement('script');
+            s.src = 'https://zyj.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+            })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+    </section>
+-->
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Yanju Zhou. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuIcon = document.getElementById('menu-icon');
+      const navList = document.getElementById('nav-list');
+      menuIcon.addEventListener('click', function () {
+      navList.classList.toggle('show');
+      });
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const carousel = document.querySelector('.demo-carousel');
+      if (!carousel) return;
+      const track = carousel.querySelector('.demo-track');
+      const slides = [...carousel.querySelectorAll('.demo-slide')];
+      const dotsBox = carousel.querySelector('.demo-dots');
+      let index = 0;
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'demo-dot';
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Show demo ${i + 1}`);
+        dot.addEventListener('click', () => show(i));
+        dotsBox.appendChild(dot);
+      });
+      const dots = [...dotsBox.children];
+
+      function show(i) {
+        slides[index].querySelector('video')?.pause();
+        index = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, j) => d.classList.toggle('active', j === index));
+      }
+      carousel.querySelector('.demo-prev').addEventListener('click', () => show(index - 1));
+      carousel.querySelector('.demo-next').addEventListener('click', () => show(index + 1));
+      show(0);
+    });
+  </script>
+</body>
+</html>

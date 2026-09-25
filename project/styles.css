@@ -100,7 +100,7 @@ transition: color 0.2s ease-in-out;
 }
 
 .project:hover {
-transform: scale(1.15); 
+transform: scale(1.1); 
 box-shadow: 0 2px 15px rgba(228, 0, 15, 0.3);
 }
 
