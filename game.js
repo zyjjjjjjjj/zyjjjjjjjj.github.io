@@ -24,7 +24,7 @@ function tileY(row) { return row * TILE_SIZE; }
 // =========================
 // 2) Assets / Links / Audio
 // =========================
-const link1 = "https://pku-mocca.github.io/Social-Agent-Page/";
+const link1 = "project/posts/BProject/index.html";
 const link2 = "project/posts/OptiX based path tracing renderer/pathTracing.html";
 const link3 = "project/posts/Dynamic Machine/Dynamic Machine.html";
 
@@ -70,6 +70,16 @@ const input = {
   down: false,
   jumpPressedThisFrame: false,
 };
+
+function resetInput() {
+  input.left = input.right = input.up = input.down = false;
+  input.jumpPressedThisFrame = false;
+}
+
+window.addEventListener("blur", resetInput);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) resetInput();
+});
 
 window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") input.left = true;
@@ -134,8 +144,8 @@ const map = [
     [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31,0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,    0, 0, 0 , 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32,0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,    0, 0, 0 , 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33,0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 , 5, 0, 0, 0, 0, 0],
     [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,       0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,    0, 5, 5 , 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,    0, 5, 5 , 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 , 5, 0, 0, 0, 0, 0],
     [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,       5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,  0, 0, 0, 0, 0, 0, 0, 0, 0,    5, 5, 5 , 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,  0, 0, 0, 0, 0, 0, 0, 0, 0,    5, 5, 5 , 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,  0, 0, 0, 0, 0, 0, 0, 0, 0,    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 , 5, 0, 0, 0, 0, 0],
-    [5, 7, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,       2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  2, 2, 2, 2, 2, 2, 2, 2, 2,    2, 2, 2 , 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  2, 2, 2, 2, 2, 2, 2, 2, 2,    2, 2, 2 , 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  2, 2, 2, 2, 2, 2, 2, 2, 2,    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 , 5],
-    [5, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,       3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,  3, 3, 3, 3, 3, 3, 3, 3, 3,    3, 3, 3 , 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,  3, 3, 3, 3, 3, 3, 3, 3, 3,    3, 3, 3 , 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,  3, 3, 3, 3, 3, 3, 3, 3, 3,    3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 , 5],
+    [5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,       2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  2, 2, 2, 2, 2, 2, 2, 2, 2,    2, 2, 2 , 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  2, 2, 2, 2, 2, 2, 2, 2, 2,    2, 2, 2 , 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,  2, 2, 2, 2, 2, 2, 2, 2, 2,    2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 , 5],
+    [5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,       3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,  3, 3, 3, 3, 3, 3, 3, 3, 3,    3, 3, 3 , 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,  3, 3, 3, 3, 3, 3, 3, 3, 3,    3, 3, 3 , 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,  3, 3, 3, 3, 3, 3, 3, 3, 3,    3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 , 5],
 ];
 
 // tile 行为表（核心：把各种 tile 的绘制/碰撞/事件集中管理）
@@ -262,6 +272,7 @@ function tryJump() {
   if (input.jumpPressedThisFrame && mario.onGround && !mario.underCeiling) {
     mario.dy = mario.jumpSpeed;
     mario.onGround = false;
+    mario.onPipe = false;
     mario.isJumping = true;
   }
 }
@@ -548,7 +559,8 @@ function moveAndCollide(dt) {
   // --- 1) 先处理水平（用“肩+脚”点做 side 碰撞） ---
   if (mario.dx !== 0) {
     const pts = getMarioPointsAt(nextX, mario.y, mario.w, mario.h);
-    const movingRight = mario.facing === "right";
+    // Braking can change facing before horizontal velocity reverses.
+    const movingRight = mario.dx > 0;
 
     const p1 = movingRight ? pts.shoulderR : pts.shoulderL;
     const p2 = movingRight ? pts.footR     : pts.footL;
@@ -675,10 +687,10 @@ function drawMario(dt) {
   if (jumping) {
     sprite = (mario.facing === "right") ? assets.mario.jumpRight : assets.mario.jumpLeft;
   } else if (moving) {
-    mario.runFrameTime += dt;
-    // 3 帧循环：与你原来 frame/20 的节奏相近
-    const idx_ = Math.floor((mario.runFrameTime * 10)) % 4;
-    let idx = idx_ === 3 ? 1 : idx_; // 0/1/2/1/0/1/2/1/0/...
+    // Scale animation progress by actual speed; full speed keeps 10 frame changes/sec.
+    mario.runFrameTime += dt * clamp(Math.abs(mario.dx) / mario.maxSpeed, 0, 1);
+    // 三帧顺序循环：1 → 2 → 3 → 1。
+    const idx = Math.floor(mario.runFrameTime * 10) % 3;
     sprite = (mario.facing === "right") ? assets.mario.runRight[idx] : assets.mario.runLeft[idx];
   } else {
     mario.runFrameTime = 0;
