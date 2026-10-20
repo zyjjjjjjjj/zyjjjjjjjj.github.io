@@ -45,6 +45,72 @@
 
     <section class="project-description">
       <h1>Project Description</h1>
+      <p><a href="#english-description">English</a> | <a href="#chinese-description" lang="zh-CN">简体中文</a></p>
+      <div id="english-description" lang="en">
+<h2>English</h2>
+<h2 id="development-environment">Development Environment</h2>
+<p>OptiX 7<br />
+CUDA 12<br />
+Visual Studio 2022</p>
+<h2 id="project-structure">Project Structure</h2>
+<p>LauchParams.h — Buffer structures<br />
+Material_def.h — Material structures<br />
+MyInteraction.h — Intersection structures<br />
+Model.h — Model loading<br />
+MyMaterial.h — BSDF functions<br />
+MyTools.h — Utility functions<br />
+PostProcess.h — Screen-space post-processing<br />
+SampleRenderer.h — Renderer architecture<br />
+deviceProgram.cu — Shader code<br />
+MyShader.c — Compiled shader machine code stored as a char[] array</p>
+<h2 id="features">Features</h2>
+<p>GPU acceleration<br />
+Monte Carlo path tracing<br />
+PBR materials<br />
+Direct light sampling<br />
+Temporal denoising<br />
+Environment mapping<br />
+Texture mapping<br />
+Normal interpolation<br />
+Screen-space post-processing</p>
+<h2 id="implementation-details">Implementation Details</h2>
+<h3 id="gpu-acceleration">GPU Acceleration</h3>
+<p>GPU acceleration mainly uses the OptiX API, with code based on
+<a href="https://github.com/ingowald/optix7course/tree/master">Ingo Wald's OptiX 7 course</a>.</p>
+<h3 id="monte-carlo-path-tracing">Monte Carlo Path Tracing</h3>
+<p>Uses a conventional Monte Carlo algorithm.<br />
+spp = 1<br />
+maxbounce = 24</p>
+<h3 id="pbr-materials">PBR Materials</h3>
+<p>Three BSDF functions are used: diffuse, specular, and dielectric. The probability of selecting each BSDF is calculated from the material's metallic and transmission parameters (Tf[0] in the MTL format, where 0 means no transmission and 1 means full transmission). See the cal_bsdf function in MyMaterial.h for details.</p>
+<h4 id="english-diffuse-bsdf">Diffuse BSDF</h4>
+<p>Sampling: Uniform hemisphere sampling.<br />
+BSDF formula:<br />
+<img src="img/image.png" alt="Diffuse BSDF formula" /></p>
+<h4 id="english-specular-bsdf">Specular BSDF</h4>
+<p>Sampling: Approximate BSDF sampling by interpolating between the perfect reflection direction and a randomly sampled hemisphere direction according to roughness.<br />
+BSDF formula:<br />
+<img src="img/image copy.png" alt="Specular BSDF formula" /></p>
+<h4 id="english-dielectric-bsdf">Dielectric BSDF</h4>
+<p>Sampling: Interpolate between the perfect refraction direction and a randomly sampled hemisphere direction according to roughness.<br />
+Total internal reflection and the Fresnel effect: When a ray travels from a medium into air, check for total internal reflection. At each bounce, use the Fresnel coefficient to calculate the probabilities of refraction and reflection.</p>
+<h3 id="direct-light-sampling">Direct Light Sampling</h3>
+<p>To address the difficulty of sampling light sources in enclosed scenes, direct light sampling is additionally applied to diffuse materials. When a ray intersects a diffuse surface, a random point is selected on an area light and a shadow ray is cast toward it to sample the light.</p>
+<h3 id="temporal-denoising">Temporal Denoising</h3>
+<p>A buffer stores the average color for each pixel. When the camera view changes, the buffer is cleared and the colors are recalculated.</p>
+<h3 id="environment-mapping">Environment Mapping</h3>
+<p>Load an HDR environment texture and convert it to RGB space.</p>
+<h3 id="screen-space-post-processing">Screen-Space Post-Processing</h3>
+<p>Process the buffer containing each pixel's color: convert to HSV space, adjust brightness, saturation, and contrast, then convert back to RGB space.</p>
+<h2 id="rendering-results">Rendering Results</h2>
+<p><img src="img/01.png" alt="Rendering result 1" /> <img src="img/02.jpeg" alt="Rendering result 2" />
+<img src="img/03.png" alt="Rendering result 3" /> <img src="img/04.png" alt="Rendering result 4" />
+<img src="img/05.png" alt="Rendering result 5" /> <img src="img/08.png" alt="Rendering result 6" />
+<img src="img/06.jpeg" alt="Rendering result 7" /> <img src="img/07.png" alt="Rendering result 8" /></p>
+      </div>
+
+      <div id="chinese-description" lang="zh-CN">
+<h2>简体中文</h2>
 <h2 id="项目环境">项目环境</h2>
 <p>OptiX 7<br />
 CUDA 12<br />
@@ -73,7 +139,7 @@ PBR材质<br />
 <h2 id="实现细节">实现细节</h2>
 <h3 id="gpu加速">GPU加速</h3>
 <p>基本只是调用OptiX API，代码参考了
-https://github/ingowald/optix7course/tree/master</p>
+<a href="https://github.com/ingowald/optix7course/tree/master">Ingo Wald 的 OptiX 7 课程</a></p>
 <h3 id="蒙特卡洛路径追踪">蒙特卡洛路径追踪</h3>
 <p>使用最传统的蒙特卡洛算法<br />
 spp = 1<br />
@@ -83,7 +149,7 @@ maxbounce = 24</p>
 <h4 id="diffuse-bsdf">diffuse bsdf：</h4>
 <p>采样：均匀在半球采样<br />
 bsdf计算公式： <br />
-<img src="img/image.png" alt="bsdf" /><br />
+<img src="img/image.png" alt="bsdf" /></p>
 <h4 id="specular-bsdf">specular bsdf:</h4>
 <p>采样：一种近似的bsdf采样，根据roughness对完美反射向量和随机在半球采样得到的向量进行插值<br />
 bsdf计算公式：<br />
@@ -91,7 +157,7 @@ bsdf计算公式：<br />
 </p>
 <h4 id="dielectric-bsdf">dielectric bsdf：</h4>
 <p>采样：根据roughness对完美折射向量和随机在半球采样得到的向量进行插值<br />
-全反射和菲涅尔现象：从介质射入空气时，考虑是否发生全反射，同时每次光线弹舌时，根据菲涅尔系数计算发射折射与反射的概率</p>
+全反射和菲涅尔现象：从介质射入空气时，考虑是否发生全反射，同时每次光线弹射时，根据菲涅尔系数计算发生折射与反射的概率</p>
 <h3 id="直接光采样">直接光采样</h3>
 <p>为解决封闭场景中难以采样光源的问题，对diffuse材质额外采用直接光采样。
 光线与模型相交后，如果是diffuse材质，则从面光源上随机选一点发射一条shadowray对光源进行采样</p>
@@ -107,6 +173,7 @@ alt="image" /> <img src="img/03.png" alt="image" /> <img
 src="img/04.png" alt="image" /> <img src="img/05.png" alt="image" />
 <img src="img/08.png" alt="image" /> <img src="img/06.jpeg"
 alt="image" /> <img src="img/07.png" alt="image" /></p>
+      </div>
 
     </section>
 
