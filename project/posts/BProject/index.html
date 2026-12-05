@@ -94,9 +94,9 @@
         </p>
       <h2>Key Contributions</h2>
       <ul>
-        <li>Adapted discrete motion representation and masked generative modeling to audio-driven dyadic co-speech gesture generation.</li>
-        <li>Designed a two-speaker audio-conditioning pipeline using WavLM and AdaLN, while jointly modeling both participants in a unified motion-token sequence.</li>
-        <li>Developed a sliding-window autoregressive inference scheme for stable long-sequence generation, together with Step Unroll training and Classifier-Free Guidance.</li>
+        <li>Proposed a unified masked generative framework that jointly models both participants' speech conditions and motion interactions to generate dyadic full-body co-speech gestures.</li>
+        <li>Designed an audio conditioning scheme tailored to this task to improve temporal alignment. And Also integrated autoregressive generation into the dyadic masked generation framework by using sliding windows and passing prefixes between windows, improving the coherence of long generated sequences.</li>
+        <li>Evaluated the framework on Embody3D and analyzed how Step Unroll training, Classifier-Free Guidance (CFG), and inference strategies affect generation quality and temporal coherence.</li>
       </ul>
 
       <h2>Video Results</h2>
