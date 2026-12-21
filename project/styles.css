@@ -93,7 +93,10 @@ text-decoration: none;
 }
 
 .project h2 {
-font-size: 20px;
+font-size: clamp(14px, calc(10px + 1vw), 20px);
+line-height: 1.4;
+margin: 12px 10px;
+overflow-wrap: anywhere;
 text-align: center;
 color: #333;
 transition: color 0.2s ease-in-out;
