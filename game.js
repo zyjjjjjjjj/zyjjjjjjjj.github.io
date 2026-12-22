@@ -25,13 +25,13 @@ function tileY(row) { return row * TILE_SIZE; }
 // 2) Assets / Links / Audio
 // =========================
 const link1 = "project/posts/BProject/index.html";
-const link2 = "project/posts/OptiX based path tracing renderer/pathTracing.html";
-const link3 = "project/posts/Dynamic Machine/Dynamic Machine.html";
+const link2 = "https://pku-mocca.github.io/Social-Agent-Page/";
+const link3 = "project/posts/OptiX based path tracing renderer/pathTracing.html";
 
 const assets = {
-  article1: img("project/posts/Social Agent/socialAgentPage.jpg"),
-  article2: img("project/posts/OptiX based path tracing renderer/pathTracing.jpeg"),
-  article3: img("project/posts/Dynamic Machine/Dynamic Machine.jpeg"),
+  article2: img("project/posts/Social Agent/socialAgentPage.jpg"),
+  article3: img("project/posts/OptiX based path tracing renderer/pathTracing.jpeg"),
+  article1: img("project/posts/BProject/main.png"),
 
   mario: {
     right: img("res/marioRight.png"),
